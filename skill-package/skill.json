@@ -1,0 +1,77 @@
+{
+  "manifest": {
+    "apis": {
+      "custom": {
+        "endpoint": {
+          "uri": "arn:aws:lambda:eu-west-1:000000000000:function:PLATZHALTER_WIRD_VON_ALEXA_HOSTED_ERSETZT"
+        },
+        "interfaces": [
+          {
+            "supportedViewports": [
+              {
+                "maxHeight": 1920,
+                "maxWidth": 1920,
+                "minHeight": 480,
+                "minWidth": 480,
+                "mode": "HUB",
+                "shape": "RECTANGLE"
+              }
+            ],
+            "type": "ALEXA_PRESENTATION_APL"
+          },
+          {
+            "type": "ALEXA_DATASTORE_PACKAGEMANAGER"
+          },
+          {
+            "type": "ALEXA_DATA_STORE"
+          },
+          {
+            "requestedExtensions": [
+              {
+                "uri": "alexaext:datastore:10"
+              }
+            ],
+            "type": "ALEXA_EXTENSION",
+            "autoInitializedExtensions": []
+          }
+        ]
+      }
+    },
+    "permissions": [],
+    "privacyAndCompliance": {
+      "allowsPurchases": false,
+      "containsAds": false,
+      "isChildDirected": false,
+      "isExportCompliant": true,
+      "usesPersonalInfo": false
+    },
+    "publishingInformation": {
+      "category": "SMART_HOME",
+      "distributionCountries": [
+        "DE",
+        "CH",
+        "AT"
+      ],
+      "isAvailableWorldwide": false,
+      "locales": {
+        "de-DE": {
+          "description": "Zeigt PV-Leistung, Verbrauch, Netz und Tagesertrag der eigenen Huawei-FusionSolar-Anlage. Privater Skill, nicht zur Veröffentlichung bestimmt.",
+          "examplePhrases": [
+            "Alexa, öffne meine Solaranlage",
+            "Alexa, frage meine Solaranlage nach dem aktuellen Ertrag",
+            "Alexa, frage meine Solaranlage, wie viel Strom ins Netz geht"
+          ],
+          "keywords": [
+            "Solar",
+            "FusionSolar",
+            "PV",
+            "Energie"
+          ],
+          "name": "Meine Solaranlage",
+          "summary": "Privates FusionSolar-Widget für Markus"
+        }
+      },
+      "testingInstructions": "Privater Skill. Kiosk-Token nur als Lambda-Umgebungsvariable setzen. Nicht im Skill Store veröffentlichen."
+    }
+  }
+}

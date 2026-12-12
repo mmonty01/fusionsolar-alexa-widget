@@ -1,0 +1,859 @@
+{
+  "type": "APL",
+  "version": "2024.3",
+  "theme": "dark",
+  "extensions": [
+    {
+      "name": "DataStore",
+      "uri": "alexaext:datastore:10"
+    }
+  ],
+  "settings": {
+    "DataStore": {
+      "dataBindings": [
+        {
+          "namespace": "FusionSolar",
+          "key": "status",
+          "dataBindingName": "DS_Solar",
+          "dataType": "OBJECT"
+        }
+      ]
+    }
+  },
+  "mainTemplate": {
+    "parameters": [
+      "payload"
+    ],
+    "items": [
+      {
+        "type": "Container",
+        "width": "100%",
+        "height": "100%",
+        "direction": "column",
+        "backgroundColor": "#0B1118",
+        "paddingLeft": "14dp",
+        "paddingRight": "14dp",
+        "paddingTop": "14dp",
+        "paddingBottom": "14dp",
+        "items": [
+          {
+            "type": "Container",
+            "direction": "row",
+            "justifyContent": "spaceBetween",
+            "alignItems": "center",
+            "items": [
+              {
+                "type": "Text",
+                "text": "☀  Meine Solaranlage",
+                "fontSize": "20dp",
+                "color": "#FFFFFF",
+                "fontWeight": "bold",
+                "textAlign": "left",
+                "maxLines": 1
+              },
+              {
+                "type": "Text",
+                "text": "${DS_Solar && DS_Solar.updatedAt ? DS_Solar.updatedAt : payload.solar.updatedAt}",
+                "fontSize": "13dp",
+                "color": "#8EA6BB",
+                "fontWeight": "normal",
+                "textAlign": "left",
+                "maxLines": 1
+              }
+            ]
+          },
+          {
+            "type": "Container",
+            "width": "100%",
+            "height": "118dp",
+            "items": [
+              {
+                "type": "VectorGraphic",
+                "width": "100%",
+                "height": "118dp",
+                "position": "absolute",
+                "left": 0,
+                "top": 0,
+                "source": "houseGraphic",
+                "scale": "best-fit",
+                "align": "center"
+              },
+              {
+                "type": "Text",
+                "text": "●",
+                "fontSize": "11dp",
+                "color": "${DS_Solar && DS_Solar.flowPvColor ? DS_Solar.flowPvColor : '#FFC857'}",
+                "position": "absolute",
+                "left": "28%",
+                "top": "62dp",
+                "id": "pvDot1",
+                "onMount": [
+                  {
+                    "type": "AnimateItem",
+                    "componentId": "pvDot1",
+                    "duration": "${DS_Solar && DS_Solar.flowPvDurationMs ? DS_Solar.flowPvDurationMs : 1200}",
+                    "delay": "${DS_Solar && DS_Solar.pvDotDelay1 ? DS_Solar.pvDotDelay1 : 0}",
+                    "repeatCount": 10000,
+                    "repeatMode": "reverse",
+                    "value": [
+                      {
+                        "property": "opacity",
+                        "from": 0.15,
+                        "to": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "Text",
+                "text": "●",
+                "fontSize": "11dp",
+                "color": "${DS_Solar && DS_Solar.flowPvColor ? DS_Solar.flowPvColor : '#FFC857'}",
+                "position": "absolute",
+                "left": "31%",
+                "top": "59dp",
+                "id": "pvDot2",
+                "onMount": [
+                  {
+                    "type": "AnimateItem",
+                    "componentId": "pvDot2",
+                    "duration": "${DS_Solar && DS_Solar.flowPvDurationMs ? DS_Solar.flowPvDurationMs : 1200}",
+                    "delay": "${DS_Solar && DS_Solar.pvDotDelay2 ? DS_Solar.pvDotDelay2 : 0}",
+                    "repeatCount": 10000,
+                    "repeatMode": "reverse",
+                    "value": [
+                      {
+                        "property": "opacity",
+                        "from": 0.15,
+                        "to": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "Text",
+                "text": "●",
+                "fontSize": "11dp",
+                "color": "${DS_Solar && DS_Solar.flowPvColor ? DS_Solar.flowPvColor : '#FFC857'}",
+                "position": "absolute",
+                "left": "34%",
+                "top": "56dp",
+                "id": "pvDot3",
+                "onMount": [
+                  {
+                    "type": "AnimateItem",
+                    "componentId": "pvDot3",
+                    "duration": "${DS_Solar && DS_Solar.flowPvDurationMs ? DS_Solar.flowPvDurationMs : 1200}",
+                    "delay": "${DS_Solar && DS_Solar.pvDotDelay3 ? DS_Solar.pvDotDelay3 : 0}",
+                    "repeatCount": 10000,
+                    "repeatMode": "reverse",
+                    "value": [
+                      {
+                        "property": "opacity",
+                        "from": 0.15,
+                        "to": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "Text",
+                "text": "●",
+                "fontSize": "11dp",
+                "color": "${DS_Solar && DS_Solar.flowGridColor ? DS_Solar.flowGridColor : '#7CFFB2'}",
+                "position": "absolute",
+                "left": "79%",
+                "top": "67dp",
+                "id": "gridDot1",
+                "onMount": [
+                  {
+                    "type": "AnimateItem",
+                    "componentId": "gridDot1",
+                    "duration": "${DS_Solar && DS_Solar.flowGridDurationMs ? DS_Solar.flowGridDurationMs : 1200}",
+                    "delay": "${DS_Solar && DS_Solar.gridDotDelay1 ? DS_Solar.gridDotDelay1 : 0}",
+                    "repeatCount": 10000,
+                    "repeatMode": "reverse",
+                    "value": [
+                      {
+                        "property": "opacity",
+                        "from": 0.15,
+                        "to": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "Text",
+                "text": "●",
+                "fontSize": "11dp",
+                "color": "${DS_Solar && DS_Solar.flowGridColor ? DS_Solar.flowGridColor : '#7CFFB2'}",
+                "position": "absolute",
+                "left": "82%",
+                "top": "64dp",
+                "id": "gridDot2",
+                "onMount": [
+                  {
+                    "type": "AnimateItem",
+                    "componentId": "gridDot2",
+                    "duration": "${DS_Solar && DS_Solar.flowGridDurationMs ? DS_Solar.flowGridDurationMs : 1200}",
+                    "delay": "${DS_Solar && DS_Solar.gridDotDelay2 ? DS_Solar.gridDotDelay2 : 0}",
+                    "repeatCount": 10000,
+                    "repeatMode": "reverse",
+                    "value": [
+                      {
+                        "property": "opacity",
+                        "from": 0.15,
+                        "to": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "Text",
+                "text": "●",
+                "fontSize": "11dp",
+                "color": "${DS_Solar && DS_Solar.flowGridColor ? DS_Solar.flowGridColor : '#7CFFB2'}",
+                "position": "absolute",
+                "left": "85%",
+                "top": "61dp",
+                "id": "gridDot3",
+                "onMount": [
+                  {
+                    "type": "AnimateItem",
+                    "componentId": "gridDot3",
+                    "duration": "${DS_Solar && DS_Solar.flowGridDurationMs ? DS_Solar.flowGridDurationMs : 1200}",
+                    "delay": "${DS_Solar && DS_Solar.gridDotDelay3 ? DS_Solar.gridDotDelay3 : 0}",
+                    "repeatCount": 10000,
+                    "repeatMode": "reverse",
+                    "value": [
+                      {
+                        "property": "opacity",
+                        "from": 0.15,
+                        "to": 1
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Container",
+            "direction": "row",
+            "alignItems": "center",
+            "spacing": "6dp",
+            "paddingTop": "8dp",
+            "items": [
+              {
+                "type": "Text",
+                "text": "PV",
+                "fontSize": "14dp",
+                "color": "#FFC857",
+                "fontWeight": "bold"
+              },
+              {
+                "type": "Text",
+                "text": "${DS_Solar && DS_Solar.flowPvText ? DS_Solar.flowPvText : '> > >'}",
+                "fontSize": "14dp",
+                "color": "${DS_Solar && DS_Solar.flowPvColor ? DS_Solar.flowPvColor : '#FFC857'}",
+                "fontWeight": "bold",
+                "onMount": [
+                  {
+                    "type": "AnimateItem",
+                    "componentId": "flow1",
+                    "duration": "${DS_Solar && DS_Solar.flowPvDurationMs ? DS_Solar.flowPvDurationMs : 1200}",
+                    "repeatCount": 10000,
+                    "repeatMode": "reverse",
+                    "value": [
+                      {
+                        "property": "opacity",
+                        "from": 0.2,
+                        "to": 1
+                      }
+                    ]
+                  }
+                ],
+                "id": "flow1"
+              },
+              {
+                "type": "Text",
+                "text": "Haus",
+                "fontSize": "14dp",
+                "color": "#5EC8FF",
+                "fontWeight": "bold"
+              },
+              {
+                "type": "Text",
+                "text": "${DS_Solar && DS_Solar.flowGridText ? DS_Solar.flowGridText : '> > >'}",
+                "fontSize": "14dp",
+                "color": "${DS_Solar && DS_Solar.flowGridColor ? DS_Solar.flowGridColor : '#7CFFB2'}",
+                "fontWeight": "bold",
+                "onMount": [
+                  {
+                    "type": "AnimateItem",
+                    "componentId": "flow2",
+                    "duration": "${DS_Solar && DS_Solar.flowGridDurationMs ? DS_Solar.flowGridDurationMs : 1200}",
+                    "repeatCount": 10000,
+                    "repeatMode": "reverse",
+                    "value": [
+                      {
+                        "property": "opacity",
+                        "from": 0.2,
+                        "to": 1
+                      }
+                    ]
+                  }
+                ],
+                "id": "flow2"
+              },
+              {
+                "type": "Text",
+                "text": "Netz",
+                "fontSize": "14dp",
+                "color": "${DS_Solar && DS_Solar.gridColor ? DS_Solar.gridColor : '#7CFFB2'}",
+                "fontWeight": "bold"
+              }
+            ]
+          },
+          {
+            "type": "Container",
+            "direction": "row",
+            "spacing": "10dp",
+            "paddingTop": "12dp",
+            "items": [
+              {
+                "type": "Container",
+                "direction": "column",
+                "grow": 1,
+                "paddingLeft": "12dp",
+                "paddingRight": "12dp",
+                "paddingTop": "10dp",
+                "paddingBottom": "10dp",
+                "backgroundColor": "#16202B",
+                "borderRadius": "16dp",
+                "items": [
+                  {
+                    "type": "Text",
+                    "text": "PV",
+                    "fontSize": "15dp",
+                    "color": "#9FB3C8",
+                    "fontWeight": "bold",
+                    "textAlign": "left",
+                    "maxLines": 1
+                  },
+                  {
+                    "type": "Text",
+                    "text": "${DS_Solar && DS_Solar.pvText ? DS_Solar.pvText : payload.solar.pvText}",
+                    "fontSize": "24dp",
+                    "color": "#FFC857",
+                    "fontWeight": "bold",
+                    "textAlign": "left",
+                    "maxLines": 1
+                  }
+                ]
+              },
+              {
+                "type": "Container",
+                "direction": "column",
+                "grow": 1,
+                "paddingLeft": "12dp",
+                "paddingRight": "12dp",
+                "paddingTop": "10dp",
+                "paddingBottom": "10dp",
+                "backgroundColor": "#16202B",
+                "borderRadius": "16dp",
+                "items": [
+                  {
+                    "type": "Text",
+                    "text": "Verbrauch",
+                    "fontSize": "15dp",
+                    "color": "#9FB3C8",
+                    "fontWeight": "bold",
+                    "textAlign": "left",
+                    "maxLines": 1
+                  },
+                  {
+                    "type": "Text",
+                    "text": "${DS_Solar && DS_Solar.loadText ? DS_Solar.loadText : payload.solar.loadText}",
+                    "fontSize": "24dp",
+                    "color": "#5EC8FF",
+                    "fontWeight": "bold",
+                    "textAlign": "left",
+                    "maxLines": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Container",
+            "direction": "row",
+            "spacing": "10dp",
+            "paddingTop": "10dp",
+            "items": [
+              {
+                "type": "Container",
+                "direction": "column",
+                "grow": 1,
+                "paddingLeft": "12dp",
+                "paddingRight": "12dp",
+                "paddingTop": "10dp",
+                "paddingBottom": "10dp",
+                "backgroundColor": "#16202B",
+                "borderRadius": "16dp",
+                "items": [
+                  {
+                    "type": "Text",
+                    "text": "Netz",
+                    "fontSize": "15dp",
+                    "color": "#9FB3C8",
+                    "fontWeight": "bold",
+                    "textAlign": "left",
+                    "maxLines": 1
+                  },
+                  {
+                    "type": "Text",
+                    "text": "${DS_Solar && DS_Solar.gridText ? DS_Solar.gridText : payload.solar.gridText}",
+                    "fontSize": "24dp",
+                    "color": "${DS_Solar && DS_Solar.gridColor ? DS_Solar.gridColor : payload.solar.gridColor}",
+                    "fontWeight": "bold",
+                    "textAlign": "left",
+                    "maxLines": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Container",
+            "direction": "row",
+            "justifyContent": "spaceBetween",
+            "paddingTop": "12dp",
+            "items": [
+              {
+                "type": "Text",
+                "text": "${'Heute: ' + (DS_Solar && DS_Solar.dailyText ? DS_Solar.dailyText : payload.solar.dailyText)}",
+                "fontSize": "17dp",
+                "color": "#D7E6F2",
+                "fontWeight": "bold",
+                "textAlign": "left",
+                "maxLines": 1
+              },
+              {
+                "type": "Text",
+                "text": "${DS_Solar && DS_Solar.gridLabel ? DS_Solar.gridLabel : payload.solar.gridLabel}",
+                "fontSize": "15dp",
+                "color": "${DS_Solar && DS_Solar.gridColor ? DS_Solar.gridColor : payload.solar.gridColor}",
+                "fontWeight": "bold",
+                "textAlign": "left",
+                "maxLines": 1
+              }
+            ]
+          },
+          {
+            "type": "Text",
+            "text": "FusionSolar · Werte können bis 30 Min. verzögert sein",
+            "fontSize": "12dp",
+            "color": "#71879A",
+            "fontWeight": "normal",
+            "textAlign": "left",
+            "maxLines": 1
+          }
+        ]
+      }
+    ]
+  },
+  "graphics": {
+    "houseGraphic": {
+      "type": "AVG",
+      "version": "1.1",
+      "width": 380,
+      "height": 150,
+      "viewportWidth": 380,
+      "viewportHeight": 150,
+      "items": [
+        {
+          "type": "group",
+          "items": [
+            {
+              "type": "path",
+              "pathData": "M57.0,30.0 L64.0,30.0",
+              "strokeWidth": 3,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "stroke": "#FFC857"
+            },
+            {
+              "type": "path",
+              "pathData": "M51.435028842544405,43.4350288425444 L56.38477631085024,48.384776310850235",
+              "strokeWidth": 3,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "stroke": "#FFC857"
+            },
+            {
+              "type": "path",
+              "pathData": "M38.0,49.0 L38.0,56.0",
+              "strokeWidth": 3,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "stroke": "#FFC857"
+            },
+            {
+              "type": "path",
+              "pathData": "M24.5649711574556,43.435028842544405 L19.615223689149765,48.38477631085024",
+              "strokeWidth": 3,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "stroke": "#FFC857"
+            },
+            {
+              "type": "path",
+              "pathData": "M19.0,30.000000000000004 L12.0,30.000000000000004",
+              "strokeWidth": 3,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "stroke": "#FFC857"
+            },
+            {
+              "type": "path",
+              "pathData": "M24.564971157455595,16.5649711574556 L19.61522368914976,11.615223689149765",
+              "strokeWidth": 3,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "stroke": "#FFC857"
+            },
+            {
+              "type": "path",
+              "pathData": "M38.0,11.0 L37.99999999999999,4.0",
+              "strokeWidth": 3,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "stroke": "#FFC857"
+            },
+            {
+              "type": "path",
+              "pathData": "M51.4350288425444,16.564971157455595 L56.38477631085023,11.615223689149762",
+              "strokeWidth": 3,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "stroke": "#FFC857"
+            },
+            {
+              "type": "path",
+              "pathData": "M24,30 a14,14 0 1,0 28,0 a14,14 0 1,0 -28,0",
+              "strokeWidth": 2,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "fill": "#FFC857",
+              "stroke": "#FFE29A"
+            },
+            {
+              "type": "path",
+              "pathData": "M14,92 L76,76 L94,104 L32,120 Z",
+              "strokeWidth": 2,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "fill": "#14508C",
+              "stroke": "#5EC8FF"
+            },
+            {
+              "type": "path",
+              "pathData": "M29,88 L47,116",
+              "strokeWidth": 1,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "stroke": "#5EC8FF"
+            },
+            {
+              "type": "path",
+              "pathData": "M44,84 L62,112",
+              "strokeWidth": 1,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "stroke": "#5EC8FF"
+            },
+            {
+              "type": "path",
+              "pathData": "M59,80 L77,108",
+              "strokeWidth": 1,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "stroke": "#5EC8FF"
+            },
+            {
+              "type": "path",
+              "pathData": "M23,100 L85,84",
+              "strokeWidth": 1,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "stroke": "#5EC8FF"
+            },
+            {
+              "type": "path",
+              "pathData": "M32,108 L94,92",
+              "strokeWidth": 1,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "stroke": "#5EC8FF"
+            },
+            {
+              "type": "path",
+              "pathData": "M45,116 L45,128",
+              "strokeWidth": 3,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "stroke": "#8EA6BB"
+            },
+            {
+              "type": "path",
+              "pathData": "M72,110 L72,128",
+              "strokeWidth": 3,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "stroke": "#8EA6BB"
+            },
+            {
+              "type": "path",
+              "pathData": "M142,72 H234 V126 H142 Z",
+              "strokeWidth": 2,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "fill": "#22384D",
+              "stroke": "#5EC8FF"
+            },
+            {
+              "type": "path",
+              "pathData": "M234,84 H316 V126 H234 Z",
+              "strokeWidth": 2,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "fill": "#1B2A3A",
+              "stroke": "#5EC8FF"
+            },
+            {
+              "type": "path",
+              "pathData": "M132,74 L188,36 L244,74 Z",
+              "strokeWidth": 2,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "fill": "#31465E",
+              "stroke": "#8EA6BB"
+            },
+            {
+              "type": "path",
+              "pathData": "M152,62 L184,40 L193,48 L161,70 Z",
+              "strokeWidth": 1.5,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "fill": "#14508C",
+              "stroke": "#5EC8FF"
+            },
+            {
+              "type": "path",
+              "pathData": "M163,54 L172,62",
+              "strokeWidth": 1,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "stroke": "#5EC8FF"
+            },
+            {
+              "type": "path",
+              "pathData": "M174,46 L183,54",
+              "strokeWidth": 1,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "stroke": "#5EC8FF"
+            },
+            {
+              "type": "path",
+              "pathData": "M156,66 L188,44",
+              "strokeWidth": 1,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "stroke": "#5EC8FF"
+            },
+            {
+              "type": "path",
+              "pathData": "M228,86 L275,62 L322,86 Z",
+              "strokeWidth": 2,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "fill": "#2A3D52",
+              "stroke": "#8EA6BB"
+            },
+            {
+              "type": "path",
+              "pathData": "M154,86 H172 V102 H154 Z",
+              "strokeWidth": 1,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "fill": "#FFC857",
+              "stroke": "#FFE29A"
+            },
+            {
+              "type": "path",
+              "pathData": "M163,86 L163,102",
+              "strokeWidth": 2,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "stroke": "#22384D"
+            },
+            {
+              "type": "path",
+              "pathData": "M204,86 H222 V102 H204 Z",
+              "strokeWidth": 1,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "fill": "#FFC857",
+              "stroke": "#FFE29A"
+            },
+            {
+              "type": "path",
+              "pathData": "M213,86 L213,102",
+              "strokeWidth": 2,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "stroke": "#22384D"
+            },
+            {
+              "type": "path",
+              "pathData": "M182,98 H198 V126 H182 Z",
+              "strokeWidth": 2,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "fill": "#0B1118",
+              "stroke": "#8EA6BB"
+            },
+            {
+              "type": "path",
+              "pathData": "M192,113 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0",
+              "strokeWidth": 2,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "fill": "#FFC857"
+            },
+            {
+              "type": "path",
+              "pathData": "M248,94 H302 V126 H248 Z",
+              "strokeWidth": 2,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "fill": "#2A3D52",
+              "stroke": "#8EA6BB"
+            },
+            {
+              "type": "path",
+              "pathData": "M248,102 L302,102",
+              "strokeWidth": 1.5,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "stroke": "#8EA6BB"
+            },
+            {
+              "type": "path",
+              "pathData": "M248,110 L302,110",
+              "strokeWidth": 1.5,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "stroke": "#8EA6BB"
+            },
+            {
+              "type": "path",
+              "pathData": "M248,118 L302,118",
+              "strokeWidth": 1.5,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "stroke": "#8EA6BB"
+            },
+            {
+              "type": "path",
+              "pathData": "M358,42 L344,126",
+              "strokeWidth": 3,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "stroke": "#8EA6BB"
+            },
+            {
+              "type": "path",
+              "pathData": "M358,42 L372,126",
+              "strokeWidth": 3,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "stroke": "#8EA6BB"
+            },
+            {
+              "type": "path",
+              "pathData": "M342,58 L374,58",
+              "strokeWidth": 3,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "stroke": "#8EA6BB"
+            },
+            {
+              "type": "path",
+              "pathData": "M346,76 L370,76",
+              "strokeWidth": 2,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "stroke": "#8EA6BB"
+            },
+            {
+              "type": "path",
+              "pathData": "M348,96 L368,96",
+              "strokeWidth": 2,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "stroke": "#8EA6BB"
+            },
+            {
+              "type": "path",
+              "pathData": "M350,114 L366,114",
+              "strokeWidth": 2,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "stroke": "#8EA6BB"
+            },
+            {
+              "type": "path",
+              "pathData": "M346,76 L368,96",
+              "strokeWidth": 1.5,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "stroke": "#8EA6BB"
+            },
+            {
+              "type": "path",
+              "pathData": "M370,76 L348,96",
+              "strokeWidth": 1.5,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "stroke": "#8EA6BB"
+            },
+            {
+              "type": "path",
+              "pathData": "M354,38 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0",
+              "strokeWidth": 2,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "fill": "#7CFFB2"
+            },
+            {
+              "type": "path",
+              "pathData": "M8,128 L376,128",
+              "strokeWidth": 3,
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "stroke": "#44586B"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

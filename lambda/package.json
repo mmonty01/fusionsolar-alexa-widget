@@ -1,0 +1,1 @@
+{"dependencies":{"ask-sdk-core":"^2.14.0","ask-sdk-model":"^1.58.0"},"description":"Privater Alexa Skill mit APL-Widget für Huawei FusionSolar","engines":{"node":">=18"},"main":"index.js","name":"alexa-fusionsolar-widget","private":true,"scripts":{"preview":"node ../preview/render-preview.js","test":"node --test ../tests/*.test.js"},"version":"1.0.0"}

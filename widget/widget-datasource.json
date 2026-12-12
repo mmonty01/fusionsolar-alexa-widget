@@ -1,0 +1,15 @@
+{
+  "solar": {
+    "plantName": "Meine Anlage",
+    "pvText": "2,11 kW",
+    "loadText": "0,65 kW",
+    "gridText": "−1,46 kW",
+    "gridLabel": "Einspeisung ins Netz",
+    "gridColor": "#7CFFB2",
+    "dailyText": "0,84 kWh",
+    "monthText": "–",
+    "totalText": "–",
+    "incomeText": "Einnahmen heute: CHF 0,04",
+    "updatedAt": "09:34"
+  }
+}

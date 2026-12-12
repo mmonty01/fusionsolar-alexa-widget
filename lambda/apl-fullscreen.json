@@ -1,0 +1,380 @@
+{
+  "type": "APL",
+  "version": "2024.3",
+  "theme": "dark",
+  "mainTemplate": {
+    "parameters": [
+      "payload"
+    ],
+    "items": [
+      {
+        "type": "Container",
+        "width": "100%",
+        "height": "100%",
+        "direction": "column",
+        "backgroundColor": "#0B1118",
+        "paddingLeft": "48dp",
+        "paddingRight": "48dp",
+        "paddingTop": "36dp",
+        "paddingBottom": "36dp",
+        "items": [
+          {
+            "type": "Text",
+            "text": "☀  Meine Solaranlage",
+            "fontSize": "42dp",
+            "color": "#FFFFFF",
+            "fontWeight": "bold",
+            "textAlign": "left",
+            "maxLines": 1
+          },
+          {
+            "type": "Text",
+            "text": "${payload.solar.plantName + ' · Stand ' + payload.solar.updatedAt}",
+            "fontSize": "20dp",
+            "color": "#9FB3C8",
+            "fontWeight": "normal",
+            "textAlign": "left",
+            "maxLines": 1
+          },
+          {
+            "type": "Container",
+            "direction": "row",
+            "alignItems": "center",
+            "spacing": "8dp",
+            "paddingTop": "24dp",
+            "items": [
+              {
+                "type": "Container",
+                "direction": "column",
+                "grow": 1,
+                "alignItems": "center",
+                "paddingTop": "14dp",
+                "paddingBottom": "14dp",
+                "backgroundColor": "#16202B",
+                "borderRadius": "20dp",
+                "items": [
+                  {
+                    "type": "Text",
+                    "text": "PV",
+                    "fontSize": "18dp",
+                    "color": "#9FB3C8",
+                    "fontWeight": "bold",
+                    "textAlign": "center",
+                    "maxLines": 1
+                  },
+                  {
+                    "type": "Text",
+                    "text": "${payload.solar.pvText}",
+                    "fontSize": "32dp",
+                    "color": "#FFC857",
+                    "fontWeight": "bold",
+                    "textAlign": "center",
+                    "maxLines": 1
+                  }
+                ]
+              },
+              {
+                "type": "Text",
+                "text": ">",
+                "fontSize": "40dp",
+                "color": "#FFC857",
+                "fontWeight": "bold",
+                "textAlign": "center",
+                "width": "50dp"
+              },
+              {
+                "type": "Container",
+                "direction": "column",
+                "grow": 1,
+                "alignItems": "center",
+                "paddingTop": "14dp",
+                "paddingBottom": "14dp",
+                "backgroundColor": "#16202B",
+                "borderRadius": "20dp",
+                "items": [
+                  {
+                    "type": "Text",
+                    "text": "Haus",
+                    "fontSize": "18dp",
+                    "color": "#9FB3C8",
+                    "fontWeight": "bold",
+                    "textAlign": "center",
+                    "maxLines": 1
+                  },
+                  {
+                    "type": "Text",
+                    "text": "${payload.solar.loadText}",
+                    "fontSize": "32dp",
+                    "color": "#5EC8FF",
+                    "fontWeight": "bold",
+                    "textAlign": "center",
+                    "maxLines": 1
+                  }
+                ]
+              },
+              {
+                "type": "Text",
+                "text": ">",
+                "fontSize": "40dp",
+                "color": "#7CFFB2",
+                "fontWeight": "bold",
+                "textAlign": "center",
+                "width": "50dp"
+              },
+              {
+                "type": "Container",
+                "direction": "column",
+                "grow": 1,
+                "alignItems": "center",
+                "paddingTop": "14dp",
+                "paddingBottom": "14dp",
+                "backgroundColor": "#16202B",
+                "borderRadius": "20dp",
+                "items": [
+                  {
+                    "type": "Text",
+                    "text": "Netz",
+                    "fontSize": "18dp",
+                    "color": "#9FB3C8",
+                    "fontWeight": "bold",
+                    "textAlign": "center",
+                    "maxLines": 1
+                  },
+                  {
+                    "type": "Text",
+                    "text": "${payload.solar.gridText}",
+                    "fontSize": "32dp",
+                    "color": "${payload.solar.gridColor}",
+                    "fontWeight": "bold",
+                    "textAlign": "center",
+                    "maxLines": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Container",
+            "direction": "row",
+            "spacing": "16dp",
+            "paddingTop": "28dp",
+            "items": [
+              {
+                "type": "Container",
+                "direction": "column",
+                "grow": 1,
+                "paddingLeft": "12dp",
+                "paddingRight": "12dp",
+                "paddingTop": "10dp",
+                "paddingBottom": "10dp",
+                "backgroundColor": "#16202B",
+                "borderRadius": "16dp",
+                "items": [
+                  {
+                    "type": "Text",
+                    "text": "PV-Leistung",
+                    "fontSize": "15dp",
+                    "color": "#9FB3C8",
+                    "fontWeight": "bold",
+                    "textAlign": "left",
+                    "maxLines": 1
+                  },
+                  {
+                    "type": "Text",
+                    "text": "${payload.solar.pvText}",
+                    "fontSize": "30dp",
+                    "color": "#FFC857",
+                    "fontWeight": "bold",
+                    "textAlign": "left",
+                    "maxLines": 1
+                  }
+                ]
+              },
+              {
+                "type": "Container",
+                "direction": "column",
+                "grow": 1,
+                "paddingLeft": "12dp",
+                "paddingRight": "12dp",
+                "paddingTop": "10dp",
+                "paddingBottom": "10dp",
+                "backgroundColor": "#16202B",
+                "borderRadius": "16dp",
+                "items": [
+                  {
+                    "type": "Text",
+                    "text": "Verbrauch",
+                    "fontSize": "15dp",
+                    "color": "#9FB3C8",
+                    "fontWeight": "bold",
+                    "textAlign": "left",
+                    "maxLines": 1
+                  },
+                  {
+                    "type": "Text",
+                    "text": "${payload.solar.loadText}",
+                    "fontSize": "30dp",
+                    "color": "#5EC8FF",
+                    "fontWeight": "bold",
+                    "textAlign": "left",
+                    "maxLines": 1
+                  }
+                ]
+              },
+              {
+                "type": "Container",
+                "direction": "column",
+                "grow": 1,
+                "paddingLeft": "12dp",
+                "paddingRight": "12dp",
+                "paddingTop": "10dp",
+                "paddingBottom": "10dp",
+                "backgroundColor": "#16202B",
+                "borderRadius": "16dp",
+                "items": [
+                  {
+                    "type": "Text",
+                    "text": "Netz",
+                    "fontSize": "15dp",
+                    "color": "#9FB3C8",
+                    "fontWeight": "bold",
+                    "textAlign": "left",
+                    "maxLines": 1
+                  },
+                  {
+                    "type": "Text",
+                    "text": "${payload.solar.gridText}",
+                    "fontSize": "30dp",
+                    "color": "${payload.solar.gridColor}",
+                    "fontWeight": "bold",
+                    "textAlign": "left",
+                    "maxLines": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Container",
+            "direction": "row",
+            "spacing": "16dp",
+            "paddingTop": "16dp",
+            "items": [
+              {
+                "type": "Container",
+                "direction": "column",
+                "grow": 1,
+                "paddingLeft": "12dp",
+                "paddingRight": "12dp",
+                "paddingTop": "10dp",
+                "paddingBottom": "10dp",
+                "backgroundColor": "#16202B",
+                "borderRadius": "16dp",
+                "items": [
+                  {
+                    "type": "Text",
+                    "text": "Tagesertrag",
+                    "fontSize": "15dp",
+                    "color": "#9FB3C8",
+                    "fontWeight": "bold",
+                    "textAlign": "left",
+                    "maxLines": 1
+                  },
+                  {
+                    "type": "Text",
+                    "text": "${payload.solar.dailyText}",
+                    "fontSize": "30dp",
+                    "color": "#7CFFB2",
+                    "fontWeight": "bold",
+                    "textAlign": "left",
+                    "maxLines": 1
+                  }
+                ]
+              },
+              {
+                "type": "Container",
+                "direction": "column",
+                "grow": 1,
+                "paddingLeft": "12dp",
+                "paddingRight": "12dp",
+                "paddingTop": "10dp",
+                "paddingBottom": "10dp",
+                "backgroundColor": "#16202B",
+                "borderRadius": "16dp",
+                "items": [
+                  {
+                    "type": "Text",
+                    "text": "Monat",
+                    "fontSize": "15dp",
+                    "color": "#9FB3C8",
+                    "fontWeight": "bold",
+                    "textAlign": "left",
+                    "maxLines": 1
+                  },
+                  {
+                    "type": "Text",
+                    "text": "${payload.solar.monthText}",
+                    "fontSize": "30dp",
+                    "color": "#D7E6F2",
+                    "fontWeight": "bold",
+                    "textAlign": "left",
+                    "maxLines": 1
+                  }
+                ]
+              },
+              {
+                "type": "Container",
+                "direction": "column",
+                "grow": 1,
+                "paddingLeft": "12dp",
+                "paddingRight": "12dp",
+                "paddingTop": "10dp",
+                "paddingBottom": "10dp",
+                "backgroundColor": "#16202B",
+                "borderRadius": "16dp",
+                "items": [
+                  {
+                    "type": "Text",
+                    "text": "Gesamt",
+                    "fontSize": "15dp",
+                    "color": "#9FB3C8",
+                    "fontWeight": "bold",
+                    "textAlign": "left",
+                    "maxLines": 1
+                  },
+                  {
+                    "type": "Text",
+                    "text": "${payload.solar.totalText}",
+                    "fontSize": "30dp",
+                    "color": "#D7E6F2",
+                    "fontWeight": "bold",
+                    "textAlign": "left",
+                    "maxLines": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Text",
+            "text": "${payload.solar.gridLabel + ' · ' + payload.solar.incomeText}",
+            "fontSize": "20dp",
+            "color": "#D7E6F2",
+            "fontWeight": "bold",
+            "textAlign": "left",
+            "maxLines": 1
+          },
+          {
+            "type": "Text",
+            "text": "Quelle: Huawei FusionSolar Kiosk. Die Kiosk-Daten sind zwischengespeichert und können bis zu 30 Minuten alt sein.",
+            "fontSize": "16dp",
+            "color": "#71879A",
+            "fontWeight": "normal",
+            "textAlign": "left",
+            "maxLines": 1
+          }
+        ]
+      }
+    ]
+  }
+}
