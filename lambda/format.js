@@ -13,6 +13,33 @@ function timeCH(d) {
   return new Intl.DateTimeFormat('de-CH', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Zurich' }).format(d);
 }
 
+
+// Überschuss-Chips (Idee von Markus' Frau, 12.12.2026): freier Überschuss =
+// Einspeisung ins Netz. Reihenfolge kleinster -> grösster Verbraucher.
+const SURPLUS_DEVICES = [
+  { key: 'surplus1', label: 'Geschirr', kw: 2.0 },
+  { key: 'surplus2', label: 'Waschen', kw: 2.5 },
+  { key: 'surplus3', label: 'Tumbler', kw: 2.5 },
+  { key: 'surplus4', label: 'Tesla', kw: 3.7 },
+];
+function surplusFields(gridKw) {
+  const known = gridKw !== null && gridKw !== undefined;
+  const surplusKw = known ? Math.max(0, -gridKw) : null;
+  const fields = {
+    surplusKw,
+    surplusLabel: known
+      ? `Überschuss reicht für · frei ${nf(1).format(surplusKw)} kW · Werte bis 30 Min. alt`
+      : 'Überschuss reicht für · Werte bis 30 Min. alt',
+  };
+  for (const dev of SURPLUS_DEVICES) {
+    const go = known && surplusKw >= dev.kw;
+    fields[`${dev.key}Bg`] = !known ? '#16202B' : go ? '#14532D' : '#5B2121';
+    fields[`${dev.key}Border`] = !known ? '#44586B' : go ? '#22C55E' : '#EF4444';
+    fields[`${dev.key}Color`] = !known ? '#9FB3C8' : go ? '#7CFFB2' : '#FF8A7A';
+  }
+  return fields;
+}
+
 /** Flaches Anzeige-Objekt für APL-DataSource und Geräte-Data-Store. */
 function toDisplay(d) {
   const exporting = d.gridKw !== null && d.gridKw < -0.005;
@@ -51,6 +78,7 @@ function toDisplay(d) {
       : `Einnahmen heute: CHF ${nf(2).format(d.incomeTodayChf)}`,
     selfUseText: d.selfUseKwh === null || d.selfUseKwh === undefined ? '–' : kwh(d.selfUseKwh),
     useText: d.useKwh === null || d.useKwh === undefined ? '–' : kwh(d.useKwh),
+    ...surplusFields(d.gridKw),
     updatedAt: timeCH(d.updatedAt instanceof Date ? d.updatedAt : new Date(d.updatedAt)),
   };
 }
@@ -66,4 +94,4 @@ function speech(d) {
   return `Deine Solaranlage produziert aktuell ${disp.pvText.replace(' kW', ' Kilowatt')}.${loadPart}${gridPart} Der Tagesertrag liegt bei ${disp.dailyText.replace(' kWh', ' Kilowattstunden')}.${selfPart} Die FusionSolar-Daten können bis zu 30 Minuten alt sein.`;
 }
 
-module.exports = { toDisplay, speech, kw, kwh, signedKw };
+module.exports = { toDisplay, speech, kw, kwh, signedKw, surplusFields, SURPLUS_DEVICES };

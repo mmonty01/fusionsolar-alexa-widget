@@ -1,15 +1,20 @@
 {
   "solar": {
-    "plantName": "Meine Anlage",
-    "pvText": "2,11 kW",
-    "loadText": "0,65 kW",
-    "gridText": "−1,46 kW",
+    "plantName": "Meine Solaranlage",
+    "pvText": "4,20 kW",
+    "loadText": "1,00 kW",
+    "gridText": "−3,20 kW",
     "gridLabel": "Einspeisung ins Netz",
     "gridColor": "#7CFFB2",
-    "dailyText": "0,84 kWh",
+    "dailyText": "12,40 kWh",
     "monthText": "–",
     "totalText": "–",
-    "incomeText": "Einnahmen heute: CHF 0,04",
-    "updatedAt": "09:34"
+    "incomeText": "Einnahmen heute: –",
+    "surplusLabel": "Überschuss reicht für · frei 3,2 kW · Werte bis 30 Min. alt",
+    "surplus1Bg": "#123B26", "surplus1Border": "#2E7D52", "surplus1Color": "#7CFFB2",
+    "surplus2Bg": "#123B26", "surplus2Border": "#2E7D52", "surplus2Color": "#7CFFB2",
+    "surplus3Bg": "#123B26", "surplus3Border": "#2E7D52", "surplus3Color": "#7CFFB2",
+    "surplus4Bg": "#3A1D1D", "surplus4Border": "#7A3A34", "surplus4Color": "#FF8A7A",
+    "updatedAt": "12:00"
   }
 }

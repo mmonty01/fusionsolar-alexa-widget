@@ -65,12 +65,12 @@
           {
             "type": "Container",
             "width": "100%",
-            "height": "118dp",
+            "height": "86dp",
             "items": [
               {
                 "type": "VectorGraphic",
                 "width": "100%",
-                "height": "118dp",
+                "height": "86dp",
                 "position": "absolute",
                 "left": 0,
                 "top": 0,
@@ -84,8 +84,8 @@
                 "fontSize": "11dp",
                 "color": "${DS_Solar && DS_Solar.flowPvColor ? DS_Solar.flowPvColor : '#FFC857'}",
                 "position": "absolute",
-                "left": "28%",
-                "top": "62dp",
+                "left": "32%",
+                "top": "42dp",
                 "id": "pvDot1",
                 "onMount": [
                   {
@@ -101,7 +101,8 @@
                         "from": 0.15,
                         "to": 1
                       }
-                    ]
+                    ],
+                    "sequencer": "anim_pvDot1"
                   }
                 ]
               },
@@ -111,8 +112,8 @@
                 "fontSize": "11dp",
                 "color": "${DS_Solar && DS_Solar.flowPvColor ? DS_Solar.flowPvColor : '#FFC857'}",
                 "position": "absolute",
-                "left": "31%",
-                "top": "59dp",
+                "left": "35%",
+                "top": "40dp",
                 "id": "pvDot2",
                 "onMount": [
                   {
@@ -128,7 +129,8 @@
                         "from": 0.15,
                         "to": 1
                       }
-                    ]
+                    ],
+                    "sequencer": "anim_pvDot2"
                   }
                 ]
               },
@@ -138,8 +140,8 @@
                 "fontSize": "11dp",
                 "color": "${DS_Solar && DS_Solar.flowPvColor ? DS_Solar.flowPvColor : '#FFC857'}",
                 "position": "absolute",
-                "left": "34%",
-                "top": "56dp",
+                "left": "38%",
+                "top": "38dp",
                 "id": "pvDot3",
                 "onMount": [
                   {
@@ -155,7 +157,8 @@
                         "from": 0.15,
                         "to": 1
                       }
-                    ]
+                    ],
+                    "sequencer": "anim_pvDot3"
                   }
                 ]
               },
@@ -165,8 +168,8 @@
                 "fontSize": "11dp",
                 "color": "${DS_Solar && DS_Solar.flowGridColor ? DS_Solar.flowGridColor : '#7CFFB2'}",
                 "position": "absolute",
-                "left": "79%",
-                "top": "67dp",
+                "left": "72%",
+                "top": "46dp",
                 "id": "gridDot1",
                 "onMount": [
                   {
@@ -182,7 +185,8 @@
                         "from": 0.15,
                         "to": 1
                       }
-                    ]
+                    ],
+                    "sequencer": "anim_gridDot1"
                   }
                 ]
               },
@@ -192,8 +196,8 @@
                 "fontSize": "11dp",
                 "color": "${DS_Solar && DS_Solar.flowGridColor ? DS_Solar.flowGridColor : '#7CFFB2'}",
                 "position": "absolute",
-                "left": "82%",
-                "top": "64dp",
+                "left": "75%",
+                "top": "44dp",
                 "id": "gridDot2",
                 "onMount": [
                   {
@@ -209,7 +213,8 @@
                         "from": 0.15,
                         "to": 1
                       }
-                    ]
+                    ],
+                    "sequencer": "anim_gridDot2"
                   }
                 ]
               },
@@ -219,8 +224,8 @@
                 "fontSize": "11dp",
                 "color": "${DS_Solar && DS_Solar.flowGridColor ? DS_Solar.flowGridColor : '#7CFFB2'}",
                 "position": "absolute",
-                "left": "85%",
-                "top": "61dp",
+                "left": "78%",
+                "top": "42dp",
                 "id": "gridDot3",
                 "onMount": [
                   {
@@ -236,7 +241,8 @@
                         "from": 0.15,
                         "to": 1
                       }
-                    ]
+                    ],
+                    "sequencer": "anim_gridDot3"
                   }
                 ]
               }
@@ -247,7 +253,7 @@
             "direction": "row",
             "alignItems": "center",
             "spacing": "6dp",
-            "paddingTop": "8dp",
+            "paddingTop": "6dp",
             "items": [
               {
                 "type": "Text",
@@ -275,7 +281,8 @@
                         "from": 0.2,
                         "to": 1
                       }
-                    ]
+                    ],
+                    "sequencer": "anim_flow1"
                   }
                 ],
                 "id": "flow1"
@@ -306,7 +313,8 @@
                         "from": 0.2,
                         "to": 1
                       }
-                    ]
+                    ],
+                    "sequencer": "anim_flow2"
                   }
                 ],
                 "id": "flow2"
@@ -324,7 +332,7 @@
             "type": "Container",
             "direction": "row",
             "spacing": "10dp",
-            "paddingTop": "12dp",
+            "paddingTop": "8dp",
             "items": [
               {
                 "type": "Container",
@@ -394,7 +402,7 @@
             "type": "Container",
             "direction": "row",
             "spacing": "10dp",
-            "paddingTop": "10dp",
+            "paddingTop": "8dp",
             "items": [
               {
                 "type": "Container",
@@ -433,7 +441,7 @@
             "type": "Container",
             "direction": "row",
             "justifyContent": "spaceBetween",
-            "paddingTop": "12dp",
+            "paddingTop": "8dp",
             "items": [
               {
                 "type": "Text",
@@ -456,13 +464,171 @@
             ]
           },
           {
-            "type": "Text",
-            "text": "FusionSolar · Werte können bis 30 Min. verzögert sein",
-            "fontSize": "12dp",
-            "color": "#71879A",
-            "fontWeight": "normal",
-            "textAlign": "left",
-            "maxLines": 1
+            "type": "Container",
+            "direction": "column",
+            "paddingTop": "8dp",
+            "items": [
+              {
+                "type": "Text",
+                "text": "${DS_Solar && DS_Solar.surplusLabel ? DS_Solar.surplusLabel : payload.solar.surplusLabel}",
+                "fontSize": "12dp",
+                "color": "#9FB3C8",
+                "fontWeight": "bold",
+                "maxLines": 1
+              },
+              {
+                "type": "Container",
+                "direction": "row",
+                "spacing": "8dp",
+                "paddingTop": "5dp",
+                "items": [
+                  {
+                    "type": "Frame",
+                    "grow": 1,
+                    "backgroundColor": "${DS_Solar && DS_Solar.surplus1Bg ? DS_Solar.surplus1Bg : payload.solar.surplus1Bg}",
+                    "borderColor": "${DS_Solar && DS_Solar.surplus1Border ? DS_Solar.surplus1Border : payload.solar.surplus1Border}",
+                    "borderWidth": "2dp",
+                    "borderRadius": "12dp",
+                    "item": {
+                      "type": "Container",
+                      "direction": "column",
+                      "alignItems": "center",
+                      "paddingTop": "5dp",
+                      "paddingBottom": "5dp",
+                      "paddingLeft": "4dp",
+                      "paddingRight": "4dp",
+                      "items": [
+                        {
+                          "type": "Text",
+                          "text": "Geschirr",
+                          "fontSize": "13dp",
+                          "fontWeight": "bold",
+                          "textAlign": "center",
+                          "maxLines": 1,
+                          "color": "${DS_Solar && DS_Solar.surplus1Color ? DS_Solar.surplus1Color : payload.solar.surplus1Color}"
+                        },
+                        {
+                          "type": "Text",
+                          "text": "ab 2,0 kW",
+                          "fontSize": "11dp",
+                          "textAlign": "center",
+                          "maxLines": 1,
+                          "color": "${DS_Solar && DS_Solar.surplus1Color ? DS_Solar.surplus1Color : payload.solar.surplus1Color}"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "Frame",
+                    "grow": 1,
+                    "backgroundColor": "${DS_Solar && DS_Solar.surplus2Bg ? DS_Solar.surplus2Bg : payload.solar.surplus2Bg}",
+                    "borderColor": "${DS_Solar && DS_Solar.surplus2Border ? DS_Solar.surplus2Border : payload.solar.surplus2Border}",
+                    "borderWidth": "2dp",
+                    "borderRadius": "12dp",
+                    "item": {
+                      "type": "Container",
+                      "direction": "column",
+                      "alignItems": "center",
+                      "paddingTop": "5dp",
+                      "paddingBottom": "5dp",
+                      "paddingLeft": "4dp",
+                      "paddingRight": "4dp",
+                      "items": [
+                        {
+                          "type": "Text",
+                          "text": "Waschen",
+                          "fontSize": "13dp",
+                          "fontWeight": "bold",
+                          "textAlign": "center",
+                          "maxLines": 1,
+                          "color": "${DS_Solar && DS_Solar.surplus2Color ? DS_Solar.surplus2Color : payload.solar.surplus2Color}"
+                        },
+                        {
+                          "type": "Text",
+                          "text": "ab 2,5 kW",
+                          "fontSize": "11dp",
+                          "textAlign": "center",
+                          "maxLines": 1,
+                          "color": "${DS_Solar && DS_Solar.surplus2Color ? DS_Solar.surplus2Color : payload.solar.surplus2Color}"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "Frame",
+                    "grow": 1,
+                    "backgroundColor": "${DS_Solar && DS_Solar.surplus3Bg ? DS_Solar.surplus3Bg : payload.solar.surplus3Bg}",
+                    "borderColor": "${DS_Solar && DS_Solar.surplus3Border ? DS_Solar.surplus3Border : payload.solar.surplus3Border}",
+                    "borderWidth": "2dp",
+                    "borderRadius": "12dp",
+                    "item": {
+                      "type": "Container",
+                      "direction": "column",
+                      "alignItems": "center",
+                      "paddingTop": "5dp",
+                      "paddingBottom": "5dp",
+                      "paddingLeft": "4dp",
+                      "paddingRight": "4dp",
+                      "items": [
+                        {
+                          "type": "Text",
+                          "text": "Tumbler",
+                          "fontSize": "13dp",
+                          "fontWeight": "bold",
+                          "textAlign": "center",
+                          "maxLines": 1,
+                          "color": "${DS_Solar && DS_Solar.surplus3Color ? DS_Solar.surplus3Color : payload.solar.surplus3Color}"
+                        },
+                        {
+                          "type": "Text",
+                          "text": "ab 2,5 kW",
+                          "fontSize": "11dp",
+                          "textAlign": "center",
+                          "maxLines": 1,
+                          "color": "${DS_Solar && DS_Solar.surplus3Color ? DS_Solar.surplus3Color : payload.solar.surplus3Color}"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "Frame",
+                    "grow": 1,
+                    "backgroundColor": "${DS_Solar && DS_Solar.surplus4Bg ? DS_Solar.surplus4Bg : payload.solar.surplus4Bg}",
+                    "borderColor": "${DS_Solar && DS_Solar.surplus4Border ? DS_Solar.surplus4Border : payload.solar.surplus4Border}",
+                    "borderWidth": "2dp",
+                    "borderRadius": "12dp",
+                    "item": {
+                      "type": "Container",
+                      "direction": "column",
+                      "alignItems": "center",
+                      "paddingTop": "5dp",
+                      "paddingBottom": "5dp",
+                      "paddingLeft": "4dp",
+                      "paddingRight": "4dp",
+                      "items": [
+                        {
+                          "type": "Text",
+                          "text": "Tesla",
+                          "fontSize": "13dp",
+                          "fontWeight": "bold",
+                          "textAlign": "center",
+                          "maxLines": 1,
+                          "color": "${DS_Solar && DS_Solar.surplus4Color ? DS_Solar.surplus4Color : payload.solar.surplus4Color}"
+                        },
+                        {
+                          "type": "Text",
+                          "text": "ab 3,7 kW",
+                          "fontSize": "11dp",
+                          "textAlign": "center",
+                          "maxLines": 1,
+                          "color": "${DS_Solar && DS_Solar.surplus4Color ? DS_Solar.surplus4Color : payload.solar.surplus4Color}"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
           }
         ]
       }
