@@ -93,7 +93,7 @@
                     "componentId": "pvDot1",
                     "duration": "${DS_Solar && DS_Solar.flowPvDurationMs ? DS_Solar.flowPvDurationMs : 1200}",
                     "delay": "${DS_Solar && DS_Solar.pvDotDelay1 ? DS_Solar.pvDotDelay1 : 0}",
-                    "repeatCount": 10000,
+                    "repeatCount": 1000000,
                     "repeatMode": "reverse",
                     "value": [
                       {
@@ -121,7 +121,7 @@
                     "componentId": "pvDot2",
                     "duration": "${DS_Solar && DS_Solar.flowPvDurationMs ? DS_Solar.flowPvDurationMs : 1200}",
                     "delay": "${DS_Solar && DS_Solar.pvDotDelay2 ? DS_Solar.pvDotDelay2 : 0}",
-                    "repeatCount": 10000,
+                    "repeatCount": 1000000,
                     "repeatMode": "reverse",
                     "value": [
                       {
@@ -149,7 +149,7 @@
                     "componentId": "pvDot3",
                     "duration": "${DS_Solar && DS_Solar.flowPvDurationMs ? DS_Solar.flowPvDurationMs : 1200}",
                     "delay": "${DS_Solar && DS_Solar.pvDotDelay3 ? DS_Solar.pvDotDelay3 : 0}",
-                    "repeatCount": 10000,
+                    "repeatCount": 1000000,
                     "repeatMode": "reverse",
                     "value": [
                       {
@@ -177,7 +177,7 @@
                     "componentId": "gridDot1",
                     "duration": "${DS_Solar && DS_Solar.flowGridDurationMs ? DS_Solar.flowGridDurationMs : 1200}",
                     "delay": "${DS_Solar && DS_Solar.gridDotDelay1 ? DS_Solar.gridDotDelay1 : 0}",
-                    "repeatCount": 10000,
+                    "repeatCount": 1000000,
                     "repeatMode": "reverse",
                     "value": [
                       {
@@ -205,7 +205,7 @@
                     "componentId": "gridDot2",
                     "duration": "${DS_Solar && DS_Solar.flowGridDurationMs ? DS_Solar.flowGridDurationMs : 1200}",
                     "delay": "${DS_Solar && DS_Solar.gridDotDelay2 ? DS_Solar.gridDotDelay2 : 0}",
-                    "repeatCount": 10000,
+                    "repeatCount": 1000000,
                     "repeatMode": "reverse",
                     "value": [
                       {
@@ -233,7 +233,7 @@
                     "componentId": "gridDot3",
                     "duration": "${DS_Solar && DS_Solar.flowGridDurationMs ? DS_Solar.flowGridDurationMs : 1200}",
                     "delay": "${DS_Solar && DS_Solar.gridDotDelay3 ? DS_Solar.gridDotDelay3 : 0}",
-                    "repeatCount": 10000,
+                    "repeatCount": 1000000,
                     "repeatMode": "reverse",
                     "value": [
                       {
@@ -273,7 +273,7 @@
                     "type": "AnimateItem",
                     "componentId": "flow1",
                     "duration": "${DS_Solar && DS_Solar.flowPvDurationMs ? DS_Solar.flowPvDurationMs : 1200}",
-                    "repeatCount": 10000,
+                    "repeatCount": 1000000,
                     "repeatMode": "reverse",
                     "value": [
                       {
@@ -305,7 +305,7 @@
                     "type": "AnimateItem",
                     "componentId": "flow2",
                     "duration": "${DS_Solar && DS_Solar.flowGridDurationMs ? DS_Solar.flowGridDurationMs : 1200}",
-                    "repeatCount": 10000,
+                    "repeatCount": 1000000,
                     "repeatMode": "reverse",
                     "value": [
                       {
