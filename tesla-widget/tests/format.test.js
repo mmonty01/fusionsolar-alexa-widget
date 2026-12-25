@@ -1,0 +1,43 @@
+'use strict';
+const test = require('node:test'); const assert = require('node:assert');
+const { toDisplay } = require('../lambda/format');
+const { _sanitize } = require('../lambda/index');
+test('Regeln v10: <30 rot, >80/5h fahren, CHF/km', () => {
+  const d = toDisplay({ solar_kw: 4.2, cars: [
+    { display_name: 'Model Y', model: 'Y', battery_level: 86, over80_hours: 5, consumption_kwh_100km: 16.8 },
+    { display_name: 'Model X Plaid', model: 'X', battery_level: 28, consumption_kwh_100km: 21.4 }] });
+  assert.match(d.car1Advice, /jetzt laden/); assert.equal(d.car1SocColor, '#FF3B57');
+  assert.match(d.car2Advice, /fahren/); assert.match(d.car1ChfText, /0\.06/);
+});
+test('Sanitize entfernt Standort/VIN', () => {
+  const s = _sanitize({ cars: [{ model: 'X', latitude: 1, vin: 'X', battery_level: 50 }] });
+  assert.deepEqual(Object.keys(s.cars[0]).sort(), ['battery_level', 'model']);
+});
+test('Live-Banner: kein Fake, Model Y Name, kein Ueberschuss', () => {
+  const wait = toDisplay({ cars: [{ display_name: 'Y', model: 'Y', battery_level: 55, km_today: 12, km_week: 84, km_month: 310 }] });
+  assert.match(wait.solarText, /warte auf Daten/); assert.equal(wait.car1Name, 'Model Y');
+  assert.match(wait.car1Stats, /Heute 12 km · Woche 84 km · Monat 310 km/);
+  const none = toDisplay({ solar_live: true, solar_kw: 0, cars: [] });
+  assert.match(none.solarText, /Kein Solar-Überschuss/);
+  const live = toDisplay({ solar_live: true, solar_kw: 2.3, cars: [] });
+  assert.match(live.solarText, /2.3 kW/);
+});
+test('Blitz-Symbol + Laden-Flags', () => {
+  const d = toDisplay({ solar_live:true, solar_kw:0.94, cars:[
+    {display_name:'Model X Plaid',model:'X',battery_level:63,plugged_in:true,charging_state:'Charging',charger_power:11},
+    {display_name:'Model Y',model:'Y',battery_level:54,plugged_in:false}]});
+  assert.equal(d.car1ChargeSymbolText,'⚡'); assert.equal(d.car1ChargeSymbolColor,'#FFC400'); assert.equal(d.car1IsCharging,true); assert.equal(d.car1IsPlugged,true);
+  assert.equal(d.car2ChargeSymbolText,''); assert.equal(d.car2IsCharging,false);
+  const idle = toDisplay({cars:[{model:'X',battery_level:80,plugged_in:true,charging_state:'Complete'}]});
+  assert.equal(idle.car1ChargeSymbolText,''); assert.equal(idle.car1IsPluggedIdle,true); assert.equal(idle.car1PlugIcon,'plug-green'); assert.equal(idle.car1IsCharging,false); assert.equal(d.car1IsPluggedIdle,false);
+  assert.match(d.solarText,/0\.9 kW/);
+});
+test('Total-km aus Odometer, Fallback ohne Wert', () => {
+  const d = toDisplay({ cars: [
+    { display_name:'Model X Plaid', model:'X', battery_level:63, odometer:38450.4 },
+    { display_name:'Model Y', model:'Y', battery_level:54 }] });
+  assert.equal(d.car1TotalKmText, "Total 38'450 km");
+  assert.equal(d.car2TotalKmText, 'Total – km');
+  const s = _sanitize({ cars: [{ model:'X', odometer:38450, latitude:1 }] });
+  assert.deepEqual(Object.keys(s.cars[0]).sort(), ['model','odometer']);
+});

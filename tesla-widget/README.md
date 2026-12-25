@@ -1,0 +1,128 @@
+# Tesla-Widget Update 25.12.2026 – Installation (Preview zuerst freigeben)
+
+Neu (Korrekturen 25.12., Markus-Feedback): kein Stecker-Emoji,
+kein Rahmen um die Prozentzahl. Dezent neben der Prozentzahl:
+beim Laden ein gelbes ⚡, das blinkt/pulsiert, UND der
+Batterie-Progress-Balken pulsiert mit (APL `AnimateItem`,
+Opacity, 700 ms, reverse; Balken-Füllung 0.35↔1, nur beim
+Laden). Angesteckt aber nicht ladend: dezentes grünes
+Plug-Symbol (eigenes Linien-Icon, `assets/plug-green.png`,
+14 dp, statisch, Balken statisch). Nicht angesteckt: kein
+Symbol, Balken statisch. Das Plug-Icon wird wie die Auto-Fotos
+über die Tesla-Lambda ausgeliefert
+(`?img=plug-green`, PNG in `lambda/images.js` eingebettet) –
+APL-`Image` mit dieser URL, kein Emoji/Glyph nötig.
+Vergleichs-Vorschau: `preview-tesla-angesteckt.png`
+(Model X angesteckt/grüner Plug, Model Y ladend/gelbes ⚡ +
+heller Balken als Blink-Andeutung). km-Schrift grösser: Reichweite 9.5→12 dp,
+Heute/Woche/Monat 9→11 dp. km-Fallback-Fix (Monat) ist im
+`nas/push.py` enthalten. Neu 25.12. nachmittags: **Total-km**
+klein grau rechts in der Heute/Woche/Monat-Zeile
+(«Total 38'450 km», Werte in der Vorschau sind Beispiele).
+Quelle: TeslaMate-MQTT `teslamate/cars/<id>/odometer` (km),
+war schon in der push.py-Whitelist und in der Lambda-Sanitize-
+Liste; `nas/push.py` sendet ihn jetzt als Zahl, die Lambda
+formatiert `totalKmText`, ohne Wert «Total – km».
+**Nichts davon ist installiert.**
+
+## Antwort Solar-Banner
+Ja, das ist ein Lambda-Update – genauer zwei Lambdas:
+Die Solar-Lambda meldet den Live-Überschuss an die Tesla-Lambda,
+die ihn ins Banner schreibt. Paket liegt seit 20.12. bereit
+(`solar-lambda.zip` hier beigelegt), wurde aber nie installiert,
+darum steht im Tesla-Widget noch «Solar live: warte auf Daten».
+Das Solar-Widget links zeigt PV/Verbrauch/Netz bereits live –
+nur die Weitergabe ans Tesla-Banner fehlt.
+
+## Schritte (einer nach dem anderen, auf Muse warten)
+1. **Tesla-Lambda (AWS, eu-west-1, Funktion `tesla-widget`):**
+   `tesla-widget-lambda.zip` hochladen → Deploy. Keine neuen
+   Env-Variablen, keine Secrets ändern.
+2. **Alexa Developer Console:** Skill «Meine Solaranlage» →
+   Widget Tesla → Dokument durch `widget/widget-document.json`
+   ersetzen → Speichern/Build → Send to Device.
+   (Datasource nur für die Vorschau, nicht nötig live.)
+3. **Solar-Lambda (AWS):** `solar-lambda.zip` in der Solar-Funktion
+   hochladen → Deploy. Dann Konfiguration → Umgebungsvariablen:
+   - `TESLA_LAMBDA_URL` = https://YOUR-LAMBDA-URL.lambda-url.eu-west-1.on.aws/
+   - `TESLA_PUSH_SECRET` = exakt derselbe Wert wie `PUSH_SECRET`
+     in der Tesla-Lambda (selber eintragen, nie in den Chat).
+4. **Optional Solar-Widget:** Dokument durch
+   `solar-widget-document.json` ersetzen (neue Zeile
+   «Eigenverbrauch heute»), Build, Send to Device.
+5. **NAS km-Fix (Synology, Projekt `teslamate2`):**
+   `nas/push.py` nach `docker/teslamate/widget-push/push.py`
+   kopieren (ersetzen). Prüfen, ob `DATABASE_PASS` in der
+   docker-compose.yml noch ein Platzhalter ist – falls ja, durch
+   dasselbe Passwort wie beim `teslamate`-Service ersetzen
+   (nicht in den Chat). Projekt neu erstellen, **Volumes behalten**.
+   Log `widget-push`: `push ok` muss erscheinen; `km-DB fehler`
+   = DB-Zugang prüfen, km kommen solange aus dem Fallback.
+   **Fix 25.12. 12:16 live:** Log zeigte `push ok 200`, aber
+   `km-DB fehler: No module named 'psycopg2'` – das Container-Image
+   hat kein psycopg2. `push.py` enthält jetzt einen eigenen
+   PostgreSQL-Client nur mit Python-Stdlib (SCRAM-SHA-256/MD5/
+   Cleartext, gegen Mock-Server getestet, `nas/test_pg_client.py`).
+   **Kein Image-Rebuild, kein Dockerfile, keine YAML-Änderung nötig:**
+   nur `push.py` erneut ersetzen und Projekt `teslamate2` mit
+   bestehender YAML neu erstellen (Volumes behalten) bzw.
+   Container `teslamate2-widget-push-1` neu starten. Danach im
+   Protokoll: `push ok` ohne `km-DB fehler`-Zeile, Monat-km aus DB.
+   **Fix 25.12. 12:45 (Model X km 0 trotz Fahrten):** Log zeigte
+   `push ok 200 [None, "Markus' Model X Plaid"]`, Widget X
+   Heute/Woche/Monat 0, Y Woche 191/Monat 224. Ursache im Code:
+   `push.py` nahm die MQTT-id (`teslamate/cars/<id>/…`) blind als
+   DB-`car_id` für `positions` an und loggte nur Namen; erstes Auto
+   (Y) hat keinen `display_name`. Ist ein Auto in TeslaMate unter
+   anderer `car_id` geführt (neu angelegt/umnummeriert) oder fehlen
+   `positions.odometer`-Werte, bleibt die Differenz 0. Neuer
+   `push.py`: eine DB-Abfrage über alle `cars` (id/name/model),
+   km je Periode = max(`positions`-Odometer-Differenz,
+   `drives.distance`-Summe), Matching MQTT→DB über Name exakt,
+   dann Modell + nächster Odometer, dann id ohne Modell-
+   Widerspruch, dann Odometer-Nähe; DB-0 fällt nie unter den
+   State-Odometer-Fallback. Log neu:
+   `push ok 200 [{'mqtt_id': …, 'db_id': …, 'name': …, 'model': …,
+   'odo': …, 'km': [heute, woche, monat]}, …]` (keine VIN/Standort/
+   Secrets). **Reinstall nur dieser Schritt:** neue `nas/push.py`
+   in `docker/teslamate/widget-push/` ersetzen, Projekt
+   `teslamate2` mit bestehender YAML neu erstellen, **Volumes
+   behalten** (kein Build/YAML/Lambda/Widget nötig), ca. 5 Min
+   warten, Protokoll + Echo prüfen: X-km > 0 und `db_id` im Log
+   zeigt die echte Zuordnung.
+   **Fix 25.12. 13:07 (X immer noch 0, `db_id` korrekt, kein
+   DB-Fehler):** Zuordnung war richtig, also liefern `positions`
+   und `drives` fürs X im Monat 0/NULL (z. B. `distance` NULL,
+   `positions.odometer` fehlt, oder Fahrten vor Monatsbeginn).
+   Neuer `push.py`: km = max(positions-Diff, drives-Summe mit
+   `coalesce(distance, end_km-start_km)` und `end_date`-Grenze,
+   drives-Spanne `max(end_km)-min(start_km)`) plus Diagnose im
+   Log je Auto: `'diag': {'pos_m', 'pos_odo_m', 'odo_min_m',
+   'odo_max_m', 'drv_m', 'drv_dist_m', 'last_drv', 'last_pos',
+   'drv_all', 'pos_odo_all'}` (Monats-Zähler, letzte Fahrt/
+   Position, kein Standort). Reinstall wie oben nur `push.py`
+   ersetzen + Projekt neu erstellen, Volumes behalten. Log
+   lesen: `drv_m>0` aber km 0 = distance/start_km fehlen;
+   `drv_m=0` + `last_drv` vor Dezember = im Monat wirklich
+   keine Fahrt in TeslaMate; `pos_odo_m=0` = positions ohne
+   Odometer fürs X.
+6. **Verifizieren (5–10 Min warten, Foto an Muse):**
+   Banner zeigt echten Überschuss statt «warte auf Daten»;
+   laden = gelbes ⚡ blinkt neben % und Progress-Balken pulsiert, angesteckt/fertig = dezentes grünes Plug-Symbol + Balken statisch, nicht angesteckt = kein Symbol, kein Rahmen um %;
+   km-Schrift grösser; Monat nicht mehr 0 (Model Y mind. 33);
+   Total-km rechts in der Stats-Zeile plausibel (echter
+   Kilometerstand, nicht die Beispielwerte der Vorschau).
+
+## Ehrliche Einschränkung Blinken
+APL-Widgets unterstützen `AnimateItem` offiziell, aber beim
+PostAuto-Widget hat das Blinken auf dem Echo Show 15 in der
+Praxis nie sichtbar funktioniert. Ob Pulsieren hier läuft,
+zeigt erst der Live-Test in Schritt 6 – vorher nur «gebaut,
+nicht verifiziert». Falls es nicht pulsiert: gelbes ⚡ und Balken bleiben statisch
+sichtbar, Funktion geht nicht verloren. Auch ob das ⚡-Zeichen
+in der APL-Schrift rendert, zeigt der Live-Test. Das grüne
+Plug-Symbol ist ein PNG-Bild über die Lambda-URL (wie die
+Auto-Fotos, die live funktionieren), darum kein Glyph-Risiko;
+nur die Lambda muss dafür zuerst deployt sein (Schritt 1 vor
+Schritt 2, sonst fehlt das Icon bis zum Deploy).
+Fix 25.12.2026: gelbes ⚡ war in der Vorschau oben abgeschnitten. Vorschau-Blitz wird jetzt als Polygon mit Abstand im Symbolfeld gezeichnet (`render_preview_symbols.py`); im Widget-Dokument hat das ⚡-Textfeld eine feste Box (24×30 dp, lineHeight 1.4, Padding), die Symbol-Zeile 30 dp Höhe und das Plug-Icon 18 dp, damit live nichts clippt.
