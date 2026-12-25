@@ -43,3 +43,12 @@ test('Total-km aus Odometer, Fallback ohne Wert', () => {
 });
 
 test('Bolt/Plug PNG via Lambda img', async () => { const { handler } = require('../lambda/index'); for (const img of ['bolt-yellow','plug-green']) { const r=await handler({requestContext:{http:{method:'GET'}},queryStringParameters:{img}}); assert.equal(r.statusCode,200); assert.equal(r.headers['Content-Type'],'image/png'); assert.ok(Buffer.from(r.body,'base64').subarray(1,4).toString()==='PNG'); } });
+
+test('ChargeIcon String-Flag fuer APL when (Boolean-Compound rendert live nicht)', () => {
+  const d = toDisplay({cars:[{model:'X',battery_level:80,plugged_in:true,charging_state:'Complete'},{model:'Y',battery_level:52,plugged_in:true,charging_state:'Charging'}]});
+  assert.equal(d.car1ChargeIcon,'plug'); assert.equal(d.car2ChargeIcon,'bolt');
+  const none = toDisplay({cars:[{model:'X',battery_level:80}]});
+  assert.equal(none.car1ChargeIcon,'');
+  const doc = require('fs').readFileSync(__dirname+'/../widget/widget-document.json','utf8');
+  assert.ok(!doc.includes('IsCharging) ||')); assert.match(doc,/car2ChargeIcon == 'bolt'/); assert.match(doc,/bolt-yellow&v=2/);
+});

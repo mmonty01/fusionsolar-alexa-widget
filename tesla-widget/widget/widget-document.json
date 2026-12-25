@@ -173,17 +173,19 @@
                         "alignItems": "center",
                         "spacing": "4dp",
                         "shrink": 0,
-                        "when": "${((DS_Tesla && DS_Tesla.car1IsCharging) || (!DS_Tesla && payload.tesla && payload.tesla.car1IsCharging))}",
+                        "height": "30dp",
                         "items": [
                           {
                             "type": "Image",
-                            "width": "20dp",
-                            "height": "24dp",
+                            "width": "22dp",
+                            "height": "26dp",
                             "shrink": 0,
-                            "source": "https://YOUR-LAMBDA-URL.lambda-url.eu-west-1.on.aws/?img=bolt-yellow",
+                            "source": "https://YOUR-LAMBDA-URL.lambda-url.eu-west-1.on.aws/?img=bolt-yellow&v=2",
                             "scale": "best-fit",
                             "align": "center",
                             "id": "car1ChargeSymbol",
+                            "opacity": 1,
+                            "when": "${DS_Tesla && DS_Tesla.car1ChargeIcon == 'bolt' ? true : (payload.tesla && payload.tesla.car1ChargeIcon == 'bolt' ? true : false)}",
                             "onMount": [
                               {
                                 "type": "AnimateItem",
@@ -195,7 +197,7 @@
                                 "value": [
                                   {
                                     "property": "opacity",
-                                    "from": 0.2,
+                                    "from": 0.35,
                                     "to": 1
                                   }
                                 ]
@@ -203,35 +205,14 @@
                             ]
                           },
                           {
-                            "type": "Text",
-                            "text": "${DS_Tesla && DS_Tesla.car1SocText ? DS_Tesla.car1SocText : (payload.tesla && payload.tesla.car1SocText ? payload.tesla.car1SocText : '')}",
-                            "fontSize": "21dp",
-                            "color": "${DS_Tesla && DS_Tesla.car1SocColor ? DS_Tesla.car1SocColor : (payload.tesla && payload.tesla.car1SocColor ? payload.tesla.car1SocColor : '#2EE66B')}",
-                            "fontWeight": "bold",
-                            "textAlign": "right",
-                            "maxLines": 1,
-                            "shrink": 0
-                          }
-                        ],
-                        "height": "30dp"
-                      },
-                      {
-                        "type": "Container",
-                        "direction": "row",
-                        "alignItems": "center",
-                        "spacing": "4dp",
-                        "shrink": 0,
-                        "when": "${!((DS_Tesla && DS_Tesla.car1IsCharging) || (!DS_Tesla && payload.tesla && payload.tesla.car1IsCharging))}",
-                        "items": [
-                          {
                             "type": "Image",
                             "width": "18dp",
                             "height": "18dp",
                             "shrink": 0,
-                            "source": "https://YOUR-LAMBDA-URL.lambda-url.eu-west-1.on.aws/?img=plug-green",
+                            "source": "https://YOUR-LAMBDA-URL.lambda-url.eu-west-1.on.aws/?img=plug-green&v=2",
                             "scale": "best-fit",
                             "align": "center",
-                            "when": "${((DS_Tesla && DS_Tesla.car1IsPluggedIdle) || (!DS_Tesla && payload.tesla && payload.tesla.car1IsPluggedIdle))}"
+                            "when": "${DS_Tesla && DS_Tesla.car1ChargeIcon == 'plug' ? true : (payload.tesla && payload.tesla.car1ChargeIcon == 'plug' ? true : false)}"
                           },
                           {
                             "type": "Text",
@@ -243,8 +224,7 @@
                             "maxLines": 1,
                             "shrink": 0
                           }
-                        ],
-                        "height": "30dp"
+                        ]
                       },
                       {
                         "type": "Text",
@@ -457,7 +437,7 @@
                   }
                 ],
                 "shrink": 0,
-                "when": "${((DS_Tesla && DS_Tesla.car1IsCharging) || (!DS_Tesla && payload.tesla && payload.tesla.car1IsCharging))}"
+                "when": "${DS_Tesla && DS_Tesla.car1ChargeIcon == 'bolt' ? true : (payload.tesla && payload.tesla.car1ChargeIcon == 'bolt' ? true : false)}"
               },
               {
                 "type": "Container",
@@ -558,7 +538,7 @@
                   }
                 ],
                 "shrink": 0,
-                "when": "${!(DS_Tesla && DS_Tesla.car1IsCharging) || (!DS_Tesla && payload.tesla && payload.tesla.car1IsCharging))}"
+                "when": "${DS_Tesla && DS_Tesla.car1ChargeIcon == 'bolt' ? false : (payload.tesla && payload.tesla.car1ChargeIcon == 'bolt' ? false : true)}"
               },
               {
                 "type": "Container",
@@ -651,17 +631,19 @@
                         "alignItems": "center",
                         "spacing": "4dp",
                         "shrink": 0,
-                        "when": "${((DS_Tesla && DS_Tesla.car2IsCharging) || (!DS_Tesla && payload.tesla && payload.tesla.car2IsCharging))}",
+                        "height": "30dp",
                         "items": [
                           {
                             "type": "Image",
-                            "width": "20dp",
-                            "height": "24dp",
+                            "width": "22dp",
+                            "height": "26dp",
                             "shrink": 0,
-                            "source": "https://YOUR-LAMBDA-URL.lambda-url.eu-west-1.on.aws/?img=bolt-yellow",
+                            "source": "https://YOUR-LAMBDA-URL.lambda-url.eu-west-1.on.aws/?img=bolt-yellow&v=2",
                             "scale": "best-fit",
                             "align": "center",
                             "id": "car2ChargeSymbol",
+                            "opacity": 1,
+                            "when": "${DS_Tesla && DS_Tesla.car2ChargeIcon == 'bolt' ? true : (payload.tesla && payload.tesla.car2ChargeIcon == 'bolt' ? true : false)}",
                             "onMount": [
                               {
                                 "type": "AnimateItem",
@@ -673,7 +655,7 @@
                                 "value": [
                                   {
                                     "property": "opacity",
-                                    "from": 0.2,
+                                    "from": 0.35,
                                     "to": 1
                                   }
                                 ]
@@ -681,35 +663,14 @@
                             ]
                           },
                           {
-                            "type": "Text",
-                            "text": "${DS_Tesla && DS_Tesla.car2SocText ? DS_Tesla.car2SocText : (payload.tesla && payload.tesla.car2SocText ? payload.tesla.car2SocText : '')}",
-                            "fontSize": "21dp",
-                            "color": "${DS_Tesla && DS_Tesla.car2SocColor ? DS_Tesla.car2SocColor : (payload.tesla && payload.tesla.car2SocColor ? payload.tesla.car2SocColor : '#2EE66B')}",
-                            "fontWeight": "bold",
-                            "textAlign": "right",
-                            "maxLines": 1,
-                            "shrink": 0
-                          }
-                        ],
-                        "height": "30dp"
-                      },
-                      {
-                        "type": "Container",
-                        "direction": "row",
-                        "alignItems": "center",
-                        "spacing": "4dp",
-                        "shrink": 0,
-                        "when": "${!((DS_Tesla && DS_Tesla.car2IsCharging) || (!DS_Tesla && payload.tesla && payload.tesla.car2IsCharging))}",
-                        "items": [
-                          {
                             "type": "Image",
                             "width": "18dp",
                             "height": "18dp",
                             "shrink": 0,
-                            "source": "https://YOUR-LAMBDA-URL.lambda-url.eu-west-1.on.aws/?img=plug-green",
+                            "source": "https://YOUR-LAMBDA-URL.lambda-url.eu-west-1.on.aws/?img=plug-green&v=2",
                             "scale": "best-fit",
                             "align": "center",
-                            "when": "${((DS_Tesla && DS_Tesla.car2IsPluggedIdle) || (!DS_Tesla && payload.tesla && payload.tesla.car2IsPluggedIdle))}"
+                            "when": "${DS_Tesla && DS_Tesla.car2ChargeIcon == 'plug' ? true : (payload.tesla && payload.tesla.car2ChargeIcon == 'plug' ? true : false)}"
                           },
                           {
                             "type": "Text",
@@ -721,8 +682,7 @@
                             "maxLines": 1,
                             "shrink": 0
                           }
-                        ],
-                        "height": "30dp"
+                        ]
                       },
                       {
                         "type": "Text",
@@ -935,7 +895,7 @@
                   }
                 ],
                 "shrink": 0,
-                "when": "${((DS_Tesla && DS_Tesla.car2IsCharging) || (!DS_Tesla && payload.tesla && payload.tesla.car2IsCharging))}"
+                "when": "${DS_Tesla && DS_Tesla.car2ChargeIcon == 'bolt' ? true : (payload.tesla && payload.tesla.car2ChargeIcon == 'bolt' ? true : false)}"
               },
               {
                 "type": "Container",
@@ -1036,7 +996,7 @@
                   }
                 ],
                 "shrink": 0,
-                "when": "${!(DS_Tesla && DS_Tesla.car2IsCharging) || (!DS_Tesla && payload.tesla && payload.tesla.car2IsCharging))}"
+                "when": "${DS_Tesla && DS_Tesla.car2ChargeIcon == 'bolt' ? false : (payload.tesla && payload.tesla.car2ChargeIcon == 'bolt' ? false : true)}"
               },
               {
                 "type": "Container",

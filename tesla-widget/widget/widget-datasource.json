@@ -43,6 +43,8 @@
     "car2IsPluggedIdle": false,
     "car2PlugIcon": "",
     "car1BoltIcon": "",
-    "car2BoltIcon": "bolt-yellow"
+    "car2BoltIcon": "bolt-yellow",
+    "car1ChargeIcon": "plug",
+    "car2ChargeIcon": "bolt"
   }
 }
