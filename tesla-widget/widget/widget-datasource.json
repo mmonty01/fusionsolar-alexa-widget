@@ -36,11 +36,13 @@
     "car2TotalKmText": "Total 52'120 km",
     "car1ChargeSymbolText": "",
     "car1ChargeSymbolColor": "#FFC400",
-    "car2ChargeSymbolText": "⚡",
+    "car2ChargeSymbolText": "",
     "car2ChargeSymbolColor": "#FFC400",
     "car1IsPluggedIdle": true,
     "car1PlugIcon": "plug-green",
     "car2IsPluggedIdle": false,
-    "car2PlugIcon": ""
+    "car2PlugIcon": "",
+    "car1BoltIcon": "",
+    "car2BoltIcon": "bolt-yellow"
   }
 }

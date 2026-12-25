@@ -39,7 +39,7 @@ function carDisplay(car, priceChfKwh) {
     socBar: soc == null ? '0%' : `${Math.max(0, Math.min(100, soc))}%`,
     rangeText: range == null ? '' : `≈ ${fmt(range)} km`,
     stateText: charging ? 'Lädt gerade' : plugged ? 'Angesteckt' : 'Nicht angesteckt',
-    chargeSymbolText: charging ? '⚡' : '', chargeSymbolColor: '#FFC400', isPlugged: plugged || charging, isCharging: charging, isPluggedIdle: plugged && !charging, plugIcon: plugged && !charging ? 'plug-green' : '',
+    chargeSymbolText: '', chargeSymbolColor: '#FFC400', boltIcon: charging ? 'bolt-yellow' : '', isPlugged: plugged || charging, isCharging: charging, isPluggedIdle: plugged && !charging, plugIcon: plugged && !charging ? 'plug-green' : '',
     advice, adviceColor, stats,
     totalKmText: odometer != null && odometer > 0 ? `Total ${fmt(Math.round(odometer))} km` : 'Total – km',
     chfText: chfPerKm == null ? '' : `CHF ${fmt(chfPerKm, 2)} / km`,

@@ -176,12 +176,13 @@
                         "when": "${((DS_Tesla && DS_Tesla.car1IsCharging) || (!DS_Tesla && payload.tesla && payload.tesla.car1IsCharging))}",
                         "items": [
                           {
-                            "type": "Text",
-                            "text": "${DS_Tesla && DS_Tesla.car1ChargeSymbolText !== undefined ? DS_Tesla.car1ChargeSymbolText : (payload.tesla && payload.tesla.car1ChargeSymbolText !== undefined ? payload.tesla.car1ChargeSymbolText : '')}",
-                            "fontSize": "15dp",
-                            "color": "${DS_Tesla && DS_Tesla.car1ChargeSymbolColor ? DS_Tesla.car1ChargeSymbolColor : (payload.tesla && payload.tesla.car1ChargeSymbolColor ? payload.tesla.car1ChargeSymbolColor : '#FFC400')}",
-                            "maxLines": 1,
+                            "type": "Image",
+                            "width": "20dp",
+                            "height": "24dp",
                             "shrink": 0,
+                            "source": "https://YOUR-LAMBDA-URL.lambda-url.eu-west-1.on.aws/?img=bolt-yellow",
+                            "scale": "best-fit",
+                            "align": "center",
                             "id": "car1ChargeSymbol",
                             "onMount": [
                               {
@@ -199,13 +200,7 @@
                                   }
                                 ]
                               }
-                            ],
-                            "width": "24dp",
-                            "height": "30dp",
-                            "lineHeight": 1.4,
-                            "textAlign": "center",
-                            "paddingTop": "3dp",
-                            "paddingBottom": "3dp"
+                            ]
                           },
                           {
                             "type": "Text",
@@ -659,12 +654,13 @@
                         "when": "${((DS_Tesla && DS_Tesla.car2IsCharging) || (!DS_Tesla && payload.tesla && payload.tesla.car2IsCharging))}",
                         "items": [
                           {
-                            "type": "Text",
-                            "text": "${DS_Tesla && DS_Tesla.car2ChargeSymbolText !== undefined ? DS_Tesla.car2ChargeSymbolText : (payload.tesla && payload.tesla.car2ChargeSymbolText !== undefined ? payload.tesla.car2ChargeSymbolText : '')}",
-                            "fontSize": "15dp",
-                            "color": "${DS_Tesla && DS_Tesla.car2ChargeSymbolColor ? DS_Tesla.car2ChargeSymbolColor : (payload.tesla && payload.tesla.car1ChargeSymbolColor ? payload.tesla.car1ChargeSymbolColor : '#FFC400')}",
-                            "maxLines": 1,
+                            "type": "Image",
+                            "width": "20dp",
+                            "height": "24dp",
                             "shrink": 0,
+                            "source": "https://YOUR-LAMBDA-URL.lambda-url.eu-west-1.on.aws/?img=bolt-yellow",
+                            "scale": "best-fit",
+                            "align": "center",
                             "id": "car2ChargeSymbol",
                             "onMount": [
                               {
@@ -682,13 +678,7 @@
                                   }
                                 ]
                               }
-                            ],
-                            "width": "24dp",
-                            "height": "30dp",
-                            "lineHeight": 1.4,
-                            "textAlign": "center",
-                            "paddingTop": "3dp",
-                            "paddingBottom": "3dp"
+                            ]
                           },
                           {
                             "type": "Text",

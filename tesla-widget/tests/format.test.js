@@ -26,10 +26,10 @@ test('Blitz-Symbol + Laden-Flags', () => {
   const d = toDisplay({ solar_live:true, solar_kw:0.94, cars:[
     {display_name:'Model X Plaid',model:'X',battery_level:63,plugged_in:true,charging_state:'Charging',charger_power:11},
     {display_name:'Model Y',model:'Y',battery_level:54,plugged_in:false}]});
-  assert.equal(d.car1ChargeSymbolText,'⚡'); assert.equal(d.car1ChargeSymbolColor,'#FFC400'); assert.equal(d.car1IsCharging,true); assert.equal(d.car1IsPlugged,true);
-  assert.equal(d.car2ChargeSymbolText,''); assert.equal(d.car2IsCharging,false);
+  assert.equal(d.car1ChargeSymbolText,''); assert.equal(d.car1BoltIcon,'bolt-yellow'); assert.equal(d.car1ChargeSymbolColor,'#FFC400'); assert.equal(d.car1IsCharging,true); assert.equal(d.car1IsPlugged,true);
+  assert.equal(d.car2ChargeSymbolText,''); assert.equal(d.car2BoltIcon,''); assert.equal(d.car2IsCharging,false);
   const idle = toDisplay({cars:[{model:'X',battery_level:80,plugged_in:true,charging_state:'Complete'}]});
-  assert.equal(idle.car1ChargeSymbolText,''); assert.equal(idle.car1IsPluggedIdle,true); assert.equal(idle.car1PlugIcon,'plug-green'); assert.equal(idle.car1IsCharging,false); assert.equal(d.car1IsPluggedIdle,false);
+  assert.equal(idle.car1ChargeSymbolText,''); assert.equal(idle.car1BoltIcon,''); assert.equal(idle.car1IsPluggedIdle,true); assert.equal(idle.car1PlugIcon,'plug-green'); assert.equal(idle.car1IsCharging,false); assert.equal(d.car1IsPluggedIdle,false);
   assert.match(d.solarText,/0\.9 kW/);
 });
 test('Total-km aus Odometer, Fallback ohne Wert', () => {
@@ -41,3 +41,5 @@ test('Total-km aus Odometer, Fallback ohne Wert', () => {
   const s = _sanitize({ cars: [{ model:'X', odometer:38450, latitude:1 }] });
   assert.deepEqual(Object.keys(s.cars[0]).sort(), ['model','odometer']);
 });
+
+test('Bolt/Plug PNG via Lambda img', async () => { const { handler } = require('../lambda/index'); for (const img of ['bolt-yellow','plug-green']) { const r=await handler({requestContext:{http:{method:'GET'}},queryStringParameters:{img}}); assert.equal(r.statusCode,200); assert.equal(r.headers['Content-Type'],'image/png'); assert.ok(Buffer.from(r.body,'base64').subarray(1,4).toString()==='PNG'); } });
