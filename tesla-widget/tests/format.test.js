@@ -16,7 +16,7 @@ test('Sanitize entfernt Standort/VIN', () => {
 test('Live-Banner: kein Fake, Model Y Name, kein Ueberschuss', () => {
   const wait = toDisplay({ cars: [{ display_name: 'Y', model: 'Y', battery_level: 55, km_today: 12, km_week: 84, km_month: 310 }] });
   assert.match(wait.solarText, /warte auf Daten/); assert.equal(wait.car1Name, 'Model Y');
-  assert.match(wait.car1Stats, /Heute 12 km · Woche 84 km · Monat 310 km/);
+  assert.match(wait.car1Stats, /Heute 12 · Woche 84 · Monat 310 km/);
   const none = toDisplay({ solar_live: true, solar_kw: 0, cars: [] });
   assert.match(none.solarText, /Kein Solar-Überschuss/);
   const live = toDisplay({ solar_live: true, solar_kw: 2.3, cars: [] });
@@ -36,8 +36,8 @@ test('Total-km aus Odometer, Fallback ohne Wert', () => {
   const d = toDisplay({ cars: [
     { display_name:'Model X Plaid', model:'X', battery_level:63, odometer:38450.4 },
     { display_name:'Model Y', model:'Y', battery_level:54 }] });
-  assert.equal(d.car1TotalKmText, "Total 38'450 km");
-  assert.equal(d.car2TotalKmText, 'Total – km');
+  assert.equal(d.car1TotalKmText, "Σ 38'450 km");
+  assert.equal(d.car2TotalKmText, 'Σ – km');
   const s = _sanitize({ cars: [{ model:'X', odometer:38450, latitude:1 }] });
   assert.deepEqual(Object.keys(s.cars[0]).sort(), ['model','odometer']);
 });
@@ -51,4 +51,15 @@ test('ChargeIcon String-Flag fuer APL when (Boolean-Compound rendert live nicht)
   assert.equal(none.car1ChargeIcon,'');
   const doc = require('fs').readFileSync(__dirname+'/../widget/widget-document.json','utf8');
   assert.ok(!doc.includes('IsCharging) ||')); assert.match(doc,/car2ChargeIcon == 'bolt'/); assert.match(doc,/bolt-yellow&v=2/);
+});
+
+test('Stats-Zeile kurz: Ø voll sichtbar, kein Abschneiden (Backlog 25.12.)', () => {
+  const d = toDisplay({cars:[
+    {model:'X',battery_level:80,km_today:0,km_week:0,km_month:0,consumption_kwh_100km:21.4,odometer:38450},
+    {model:'Y',battery_level:55,km_today:42,km_week:234,km_month:266,consumption_kwh_100km:16.8,odometer:52120}]});
+  assert.equal(d.car2Stats,'Heute 42 · Woche 234 · Monat 266 km · Ø16.8');
+  assert.ok(d.car2Stats.length<=44); assert.match(d.car2Stats,/Ø16\.8$/);
+  assert.equal(d.car2TotalKmText,"Σ 52'120 km");
+  const doc=require('fs').readFileSync(__dirname+'/../widget/widget-document.json','utf8');
+  assert.equal((doc.match(/"fontSize": "10dp"/g)||[]).length>=2,true);
 });

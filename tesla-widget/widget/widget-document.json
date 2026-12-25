@@ -299,7 +299,7 @@
                   {
                     "type": "Text",
                     "text": "${DS_Tesla && DS_Tesla.car1Stats ? DS_Tesla.car1Stats : (payload.tesla && payload.tesla.car1Stats ? payload.tesla.car1Stats : '')}",
-                    "fontSize": "11dp",
+                    "fontSize": "10dp",
                     "color": "#E3E8F0",
                     "fontWeight": "normal",
                     "textAlign": "left",
@@ -757,7 +757,7 @@
                   {
                     "type": "Text",
                     "text": "${DS_Tesla && DS_Tesla.car2Stats ? DS_Tesla.car2Stats : (payload.tesla && payload.tesla.car2Stats ? payload.tesla.car2Stats : '')}",
-                    "fontSize": "11dp",
+                    "fontSize": "10dp",
                     "color": "#E3E8F0",
                     "fontWeight": "normal",
                     "textAlign": "left",

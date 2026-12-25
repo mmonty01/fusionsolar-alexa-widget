@@ -26,7 +26,7 @@ function carDisplay(car, priceChfKwh) {
 
   const km = [car.km_today, car.km_week, car.km_month].map(num);
   const stats = km.some((v) => v != null)
-    ? `Heute ${fmt(km[0])} km · Woche ${fmt(km[1])} km · Monat ${fmt(km[2])} km${consumption ? ` · Ø${fmt(consumption, 1)}` : ''}`
+    ? `Heute ${fmt(km[0])} · Woche ${fmt(km[1])} · Monat ${fmt(km[2])} km${consumption ? ` · Ø${fmt(consumption, 1)}` : ''}`
     : 'km-Statistik sammelt noch Daten';
   const update = car.update_available === true || car.update_available === 'true';
   const version = String(car.version || '').trim();
@@ -41,7 +41,7 @@ function carDisplay(car, priceChfKwh) {
     stateText: charging ? 'Lädt gerade' : plugged ? 'Angesteckt' : 'Nicht angesteckt',
     chargeSymbolText: '', chargeSymbolColor: '#FFC400', boltIcon: charging ? 'bolt-yellow' : '', chargeIcon: charging ? 'bolt' : plugged ? 'plug' : '', isPlugged: plugged || charging, isCharging: charging, isPluggedIdle: plugged && !charging, plugIcon: plugged && !charging ? 'plug-green' : '',
     advice, adviceColor, stats,
-    totalKmText: odometer != null && odometer > 0 ? `Total ${fmt(Math.round(odometer))} km` : 'Total – km',
+    totalKmText: odometer != null && odometer > 0 ? `Σ ${fmt(Math.round(odometer))} km` : 'Σ – km',
     chfText: chfPerKm == null ? '' : `CHF ${fmt(chfPerKm, 2)} / km`,
     softwareText: update ? `↑ Neue Software${version ? `: ${version}` : ''}` : version ? `✓ Software aktuell: ${version}` : '',
     softwareColor: update ? '#FFC400' : '#2EE66B',
