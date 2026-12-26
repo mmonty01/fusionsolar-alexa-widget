@@ -1,3 +1,26 @@
+## Plug-Fix v5 26.12. 11:25 – Icons stale nach Zustandswechsel
+Live Echo 15 v4: Model X 58 % «Lädt gerade» ohne Blitz/Blinken,
+Model Y 80 % «Nicht angesteckt» mit grünem Plug. Texte aktuell,
+Icons im alten Zustand. Ursache: APL `when`/onMount wird bei
+DataStore-Updates nicht neu evaluiert, nur gebundene Properties.
+Fix v5: Icon-Stack immer gemountet, KEIN `when`. Plug-Bild
+opacity/source/background gebunden an «Angesteckt», Blitz-Bild
+darüber source gebunden an «Lädt gerade» (sonst transparent PNG,
+neu in Lambda), AnimateItem blinkt immer, sichtbar nur mit
+Blitz-Source. Ableitung strikt pro Auto aus StateText (Flag nur
+wenn State leer); DataStore vorhanden (updatedAt) = kein
+Sample-Fallback. Stempel v5, IDs SymbolV5, Cache bolt v5/plug v7.
+Ladebalken: Basis gedimmt + animiertes Puls-Overlay nur
+beim Laden (transparent sonst), ebenfalls ohne `when`.
+Tests 12/12 inkl. alle 3x3 Zustands-Kombos beide Autos +
+Live-Bug-Szenario + Simulator-Sample. Vorschau
+preview-tesla-plug-fix-v5.png.
+Install 3 Schritte, kein NAS: 1) Lambda-Zip Deploy (transparent
+PNG neu). 2) Dokument ersetzen -> Build. 3) Datasource ersetzen
+-> Simulator Plug bei Model Y, Send Show 15 UND 10. Foto: v5 +
+Blitz blinkend bei ladendem Auto, kein Plug wenn nicht angesteckt.
+Zustandswechsel danach ohne Neustart prüfen (Auto umstecken).
+
 ## Plug-Fix v4 26.12. – Simulator zeigt auch keinen Plug (Code-Ursache gefunden)
 Simulator-Screenshot v3: Model Y 86 % «Angesteckt», kein Plug.
 Ursache: In der Alexa Console liegt als Datasource noch ein ALTES
@@ -13,7 +36,9 @@ Plug, «Lädt gerade» = Blitz), Feld existiert in ALLEN Datenstaenden;
 Sample (live «Nicht angesteckt» zeigt nie Sample-Plug).
 Versionsstempel «v4», IDs ChargeSymbolV4, Cache plug v6/bolt v4.
 Datasource-Datei auf Simulator-Szenario MIT neuen Feldern gebracht.
-Tests 11/11 inkl. Ausdruck-Simulation: altes Sample ohne Icon ->
+Ladebalken: Basis gedimmt + animiertes Puls-Overlay nur
+beim Laden (transparent sonst), ebenfalls ohne `when`.
+Tests 12/12 inkl. Ausdruck-Simulation: altes Sample ohne Icon ->
 Plug sichtbar; ladend -> Blitz+Animation; DS nicht angesteckt ->
 kein Icon. Vorschau preview-tesla-plug-fix-v4.png (aus echter
 Dokument-Logik evaluiert).

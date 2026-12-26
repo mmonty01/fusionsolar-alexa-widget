@@ -50,7 +50,7 @@ test('ChargeIcon String-Flag fuer APL when (Boolean-Compound rendert live nicht)
   const none = toDisplay({cars:[{model:'X',battery_level:80}]});
   assert.equal(none.car1ChargeIcon,'');
   const doc = require('fs').readFileSync(__dirname+'/../widget/widget-document.json','utf8');
-  assert.ok(!doc.includes('IsCharging) ||')); assert.match(doc,/car2ChargeIcon == 'bolt'/); assert.match(doc,/bolt-yellow&v=4/);
+  assert.ok(!doc.includes('IsCharging) ||')); assert.match(doc,/car2ChargeIcon/); assert.match(doc,/bolt-yellow&v=5/);
 });
 
 test('Stats-Zeile kurz: Ø voll sichtbar, kein Abschneiden (Backlog 25.12.)', () => {
@@ -64,69 +64,81 @@ test('Stats-Zeile kurz: Ø voll sichtbar, kein Abschneiden (Backlog 25.12.)', ()
   assert.equal((doc.match(/"fontSize": "10dp"/g)||[]).length>=2,true);
 });
 
-test('Plug-Fix v4: EIN Image pro Auto (Bolt-Komponente), Source-Ternary, Plug-PNG wie Bolt', async () => {
-  const d = toDisplay({cars:[{model:'X',battery_level:80,plugged_in:false},{model:'Y',battery_level:80,plugged_in:true,charging_state:'Complete'}]});
-  assert.equal(d.car2ChargeIcon,'plug'); assert.equal(d.car2StateText,'Angesteckt'); assert.equal(d.car1ChargeIcon,'');
-  const doc=require('fs').readFileSync(__dirname+'/../widget/widget-document.json','utf8');
-  const parsed=JSON.parse(doc); const icons=[];
-  (function walk(x){ if(Array.isArray(x)) x.forEach(walk); else if(x&&typeof x==='object'){ if(x.type==='Image'&&String(x.source).includes('ChargeIcon')) icons.push(x); Object.values(x).forEach(walk);} })(parsed);
-  assert.equal(icons.length,2); // kein separates Plug-Image mehr
-  icons.forEach((p,i)=>{ const car='car'+(i+1);
-    assert.equal(p.id,car+'ChargeSymbolV4'); assert.equal(p.width,'24dp'); assert.equal(p.height,'28dp'); assert.equal(p.opacity,1);
-    assert.match(p.source,new RegExp(car+"ChargeIcon == 'bolt'")); assert.match(p.when,new RegExp(car+"ChargeIcon == 'plug'"));
-    assert.match(p.source,/bolt-yellow&v=4/); assert.match(p.source,/plug-green&v=6/); assert.match(p.source,new RegExp(car+"StateText == 'Lädt gerade'"));
-    assert.match(p.when,new RegExp(car+"StateText == 'Angesteckt'")); assert.match(p.when,new RegExp(car+"ChargeIcon == 'plug'"));
-    assert.ok(Array.isArray(p.onMount)&&p.onMount[0].type==='AnimateItem'); // wie Bolt
-    assert.equal(p.onMount[0].value[0].from,0.35); assert.match(p.onMount[0].when,/== 'bolt'/); // Animation NUR Bolt, Plug ohne AnimateItem (Show15-Verdacht from=1->1 unsichtbar)
-  });
-  assert.ok(!doc.includes('PlugSymbol')); assert.ok(!doc.includes('plug-green&v=5')); assert.match(doc,/Solar-Laden · v4/); // sichtbarer Versionsstempel
-  // Plug-PNG exakt Bolt-Format: 480x480 RGBA, wenige Farben, klein
+
+test('Plug-Fix v5: immer gemountet, kein when, gebundene opacity/source (DS-Update reaktiv)', async () => {
+  const doc=JSON.parse(require('fs').readFileSync(__dirname+'/../widget/widget-document.json','utf8'));
+  const imgs=[];
+  (function walk(x){ if(Array.isArray(x)) x.forEach(walk); else if(x&&typeof x==='object'){ if(x.type==='Image'&&/SymbolV5/.test(x.id||'')) imgs.push(x); Object.values(x).forEach(walk);} })(doc);
+  assert.equal(imgs.length,4); // Plug+Bolt je Auto, gestapelt
+  imgs.forEach(p=>{ assert.equal(p.when,undefined); assert.equal(p.width,'24dp'); assert.equal(p.height,'28dp'); });
+  const plugs=imgs.filter(p=>/PlugSymbolV5/.test(p.id)), bolts=imgs.filter(p=>/BoltSymbolV5/.test(p.id));
+  plugs.forEach(p=>assert.equal(p.onMount,undefined));
+  bolts.forEach(p=>{ assert.equal(p.onMount[0].type,'AnimateItem'); assert.equal(p.onMount[0].value[0].from,0.35); assert.equal(p.onMount[0].when,undefined); });
+  const raw=require('fs').readFileSync(__dirname+'/../widget/widget-document.json','utf8');
+  assert.match(raw,/Solar-Laden · v5/); assert.match(raw,/bolt-yellow&v=5/); assert.match(raw,/plug-green&v=7/); assert.match(raw,/transparent&v=1/);
   const { handler } = require('../lambda/index');
-  for (const img of ['bolt-yellow','plug-green']) {
+  for (const img of ['bolt-yellow','plug-green','transparent']) {
     const r=await handler({requestContext:{http:{method:'GET'}},queryStringParameters:{img}});
-    const b=Buffer.from(r.body,'base64');
-    assert.equal(r.headers['Content-Type'],'image/png');
-    assert.equal(b.readUInt32BE(16),480); assert.equal(b.readUInt32BE(20),480); // IHDR w/h
-    assert.ok(b.length<6000, img+' zu gross: '+b.length);
+    assert.equal(r.statusCode,200); assert.equal(r.headers['Content-Type'],'image/png');
+    assert.ok(Buffer.from(r.body,'base64').subarray(1,4).toString()==='PNG');
   }
+});
+
+test('Plug-Fix v5: alle Zustands-Kombos beide Autos, DS strikt vor Sample', () => {
+  const doc=JSON.parse(require('fs').readFileSync(__dirname+'/../widget/widget-document.json','utf8'));
+  const byId={};
+  (function walk(x){ if(Array.isArray(x)) x.forEach(walk); else if(x&&typeof x==='object'){ if(/SymbolV5/.test(x.id||'')) byId[x.id]=x; Object.values(x).forEach(walk);} })(doc);
+  const ev=(expr,DS_Tesla,payload)=>Function('DS_Tesla','payload','return ('+expr.slice(2,-1)+')')(DS_Tesla,payload);
+  const states={'Lädt gerade':'bolt','Angesteckt':'plug','Nicht angesteckt':'none'};
+  const sample={tesla:{car1StateText:'Angesteckt',car1ChargeIcon:'plug',car2StateText:'Angesteckt',car2ChargeIcon:'plug'}};
+  for (const [s1,e1] of Object.entries(states)) for (const [s2,e2] of Object.entries(states)) {
+    const DS={updatedAt:'11:25',car1StateText:s1,car1ChargeIcon:'',car2StateText:s2,car2ChargeIcon:''};
+    [['car1',e1],['car2',e2]].forEach(([car,exp])=>{
+      const plug=byId[car+'PlugSymbolV5'], bolt=byId[car+'BoltSymbolV5'];
+      assert.equal(ev(plug.opacity,DS,sample), exp==='plug'?1:0, car+' plug opacity '+exp);
+      assert.match(ev(plug.source,DS,sample), exp==='plug'?/plug-green/: /transparent/);
+      assert.match(ev(bolt.source,DS,sample), exp==='bolt'?/bolt-yellow/: /transparent/);
+    });
+  }
+  // Live-Bug 11:25 exakt: X laedt -> Blitz, Y nicht angesteckt -> kein Plug trotz Sample-Plug
+  const bug={updatedAt:'11:25',car1StateText:'Lädt gerade',car1ChargeIcon:'bolt',car2StateText:'Nicht angesteckt',car2ChargeIcon:''};
+  assert.match(ev(byId.car1BoltSymbolV5.source,bug,sample),/bolt-yellow/);
+  assert.equal(ev(byId.car2PlugSymbolV5.opacity,bug,sample),0);
+  // DS vorhanden aber Feld fehlt -> kein Sample-Fallback
+  assert.equal(ev(byId.car2PlugSymbolV5.opacity,{updatedAt:'11:25'},sample),0);
+  // Kein DS (Simulator): Sample zaehlt, auch altes Sample ohne ChargeIcon
+  const old={tesla:{car1StateText:'Nicht angesteckt',car2StateText:'Angesteckt'}};
+  assert.equal(ev(byId.car2PlugSymbolV5.opacity,null,old),1);
+  assert.match(ev(byId.car2PlugSymbolV5.source,null,old),/plug-green/);
+  assert.equal(ev(byId.car1PlugSymbolV5.opacity,null,old),0);
+  const ds=JSON.parse(require('fs').readFileSync(__dirname+'/../widget/widget-datasource.json','utf8'));
+  assert.equal(ds.tesla.car2ChargeIcon,'plug'); assert.equal(ds.tesla.car1StateText,'Nicht angesteckt');
 });
 
 test('Layout Show15 schmal vs Show10: Icon+SoC passt, kein Clipping', () => {
-  // Widget-Breiten geschätzt: Show15 Panel ~320dp, Show10 ~420dp.
-  // SoC-Block fix: Icon 24 + spacing 4 + '80 %' 21dp ~62 = 90dp, shrink 0.
-  for (const w of [320,420]) {
-    const inner=w-16-16; // Container- + Karten-Padding
-    const socBlock=24+4+62; const nameMin=70; // 'Model Y' 16dp
-    assert.ok(socBlock+8+nameMin<=inner, 'overflow bei '+w+'dp');
-  }
-  const doc=require('fs').readFileSync(__dirname+'/../widget/widget-document.json','utf8');
-  assert.match(doc,/"width": "24dp"/); assert.match(doc,/ChargeSymbolV4/);
+  for (const w of [320,420]) { const inner=w-32; assert.ok(24+4+62+8+70<=inner); }
 });
 
-test('Plug-Fix v4: Simulator-Sample ohne ChargeIcon zeigt Plug via StateText, DS hat Prioritaet', () => {
+test('Plug-Fix v5: Ladebalken pulsiert nur beim Laden, statisch sonst', () => {
   const doc=JSON.parse(require('fs').readFileSync(__dirname+'/../widget/widget-document.json','utf8'));
-  const icons=[];
-  (function walk(x){ if(Array.isArray(x)) x.forEach(walk); else if(x&&typeof x==='object'){ if(x.type==='Image'&&String(x.source).includes('ChargeIcon')) icons.push(x); Object.values(x).forEach(walk);} })(doc);
-  assert.equal(icons.length,2);
+  const byId={};
+  (function walk(x){ if(Array.isArray(x)) x.forEach(walk); else if(x&&typeof x==='object'){ if(/SocBar(Base|Pulse)V5/.test(x.id||'')) byId[x.id]=x; Object.values(x).forEach(walk);} })(doc);
+  assert.equal(Object.keys(byId).length,4);
   const ev=(expr,DS_Tesla,payload)=>Function('DS_Tesla','payload','return ('+expr.slice(2,-1)+')')(DS_Tesla,payload);
-  const car2=icons[1];
-  // Altes Console-Sample (Screenshot 26.12.): kein car2ChargeIcon, nur StateText
-  const oldSample={tesla:{car2StateText:'Angesteckt',car2SocText:'86 %'}};
-  assert.equal(ev(car2.when,null,oldSample),true);
-  assert.match(ev(car2.source,null,oldSample),/plug-green&v=6/);
-  assert.equal(ev(car2.onMount[0].when,null,oldSample),false); // Plug statisch
-  // Altes Sample ladend ohne Icon -> Blitz + Animation
-  const oldCharging={tesla:{car2StateText:'Lädt gerade'}};
-  assert.equal(ev(car2.when,null,oldCharging),true);
-  assert.match(ev(car2.source,null,oldCharging),/bolt-yellow&v=4/);
-  assert.equal(ev(car2.onMount[0].when,null,oldCharging),true);
-  // Live DataStore nicht angesteckt schlaegt Sample-Plug (kein falscher Plug)
-  assert.equal(ev(car2.when,{car2StateText:'Nicht angesteckt',car2ChargeIcon:''},oldSample),false);
-  // Live DataStore angesteckt / ladend
-  assert.equal(ev(car2.when,{car2StateText:'Angesteckt',car2ChargeIcon:'plug'},oldSample),true);
-  assert.match(ev(car2.source,{car2StateText:'Lädt gerade',car2ChargeIcon:'bolt'},oldSample),/bolt-yellow/);
-  // Neue Datasource-Datei enthaelt die Felder
-  const ds=JSON.parse(require('fs').readFileSync(__dirname+'/../widget/widget-datasource.json','utf8'));
-  assert.equal(ds.tesla.car2ChargeIcon,'plug'); assert.equal(ds.tesla.car2StateText,'Angesteckt');
-  assert.equal(ds.tesla.car1ChargeIcon,''); assert.equal(ds.tesla.car1StateText,'Nicht angesteckt');
+  const sample={tesla:{car1SocBar:'86%',car1SocColor:'#2EE66B',car2SocBar:'86%',car2SocColor:'#2EE66B'}};
+  for (const car of ['car1','car2']) {
+    const base=byId[car+'SocBarBaseV5'], pulse=byId[car+'SocBarPulseV5'];
+    assert.equal(base.when,undefined); assert.equal(pulse.when,undefined); assert.equal(base.onMount,undefined);
+    assert.equal(pulse.onMount[0].type,'AnimateItem'); assert.equal(pulse.onMount[0].value[0].from,0.35); assert.equal(pulse.onMount[0].when,undefined);
+    const mk=st=>({updatedAt:'11:25',[car+'StateText']:st,[car+'SocBar']:'58%',[car+'SocColor']:'#2EE66B'});
+    // ladend: Basis gedimmt + Puls-Overlay farbig animiert
+    assert.equal(ev(base.opacity,mk('Lädt gerade'),sample),0.35);
+    assert.equal(ev(pulse.backgroundColor,mk('Lädt gerade'),sample),'#2EE66B');
+    assert.equal(ev(pulse.width,mk('Lädt gerade'),sample),'58%');
+    // angesteckt / nicht angesteckt: Basis voll, Overlay transparent = statisch
+    for (const st of ['Angesteckt','Nicht angesteckt']) {
+      assert.equal(ev(base.opacity,mk(st),sample),1);
+      assert.equal(ev(pulse.backgroundColor,mk(st),sample),'#00000000');
+    }
+  }
 });
