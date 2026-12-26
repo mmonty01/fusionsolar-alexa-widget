@@ -1,9 +1,28 @@
+## Anim-Fix v8 26.12. 11:53 – v7 versteckte Blitz live, Animation raus
+Live v7 Echo 15: Model X 64 % «Lädt gerade», Blitz WEG, nichts
+blinkt, Solar-Banner «warte auf Daten» (Lambda-Neustart, Cache leer).
+AnimateItem + handleTick sind auf diesem Geraet nicht sicher –
+sie haben das Icon versteckt statt zu blinken. v8: KEINE Animation
+mehr (kein AnimateItem, kein handleTick, kein onMount, kein
+Puls-Overlay). Blitz statisch sichtbar beim Laden (opacity
+zustandsgebunden 1, wie v6 live bewiesen), Plug statisch
+angesteckt, kein Icon nicht angesteckt, Ladebalken immer voll
+sichtbar (opacity 1, nie gedimmt). Blinken bewusst geopfert fuer
+Sichtbarkeit. Stempel v8, IDs SymbolV8, Cache bolt v8/plug v10/
+transparent v4. Lambda-Zip enthaelt zusaetzlich Markus-Spark-
+Endpunkt (?spark=, lambda/sparkpng.js). Tests 14/14 + Spark-
+Endpunkt-Test gruen. Vorschau preview-tesla-anim-v8.png.
+Install 3 Schritte, kein NAS: 1) Lambda-Zip Deploy (Spark-
+Endpunkt neu). 2) Dokument ersetzen -> Build. 3) Datasource
+ersetzen -> Send Show 15 UND 10. Foto: v8 + Blitz sichtbar beim
+Laden, Balken voll, kein Plug wenn nicht angesteckt.
+
 ## Spark-Endpunkt 26.12.2026 – Markus-Kurven per HTTPS
 GET ?spark=acn|eur|usd&c=RRGGBB&v=Werte liefert Sparkline-PNG
 (600x56, lambda/sparkpng.js, ohne Auth wie ?img=, Werte in URL =
 Cache-Bust). Grund: APL Image rendert data:-URIs nicht
 (Markus-Simulator: SparkImg in Datasource, Kurven leer).
-Nur Lambda-Zip Deploy noetig, Tesla-Dokument unveraendert v7.
+Lambda-Zip enthaelt Spark-Endpunkt + Tesla v8 (siehe unten).
 
 ## Anim-Fix v7 26.12. 11:46 – Blitz/Balken statisch auf Echo 15
 Live v6: Blitz da, aber keine Animation (Blitz + Ladebalken statisch).
