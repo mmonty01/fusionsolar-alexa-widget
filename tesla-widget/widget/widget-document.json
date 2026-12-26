@@ -66,7 +66,7 @@
          },
          {
           "type": "Text",
-          "text": "Garage · Solar-Laden · v3",
+          "text": "Garage · Solar-Laden · v4",
           "fontSize": "10.5dp",
           "color": "#D7DCE5",
           "fontWeight": "normal",
@@ -180,20 +180,20 @@
               "width": "24dp",
               "height": "28dp",
               "shrink": 0,
-              "source": "${DS_Tesla && DS_Tesla.car1ChargeIcon == 'bolt' ? 'https://YOUR-LAMBDA-URL.lambda-url.eu-west-1.on.aws/?img=bolt-yellow&v=3' : (DS_Tesla && DS_Tesla.car1ChargeIcon == 'plug' ? 'https://YOUR-LAMBDA-URL.lambda-url.eu-west-1.on.aws/?img=plug-green&v=5' : (payload.tesla && payload.tesla.car1ChargeIcon == 'bolt' ? 'https://YOUR-LAMBDA-URL.lambda-url.eu-west-1.on.aws/?img=bolt-yellow&v=3' : 'https://YOUR-LAMBDA-URL.lambda-url.eu-west-1.on.aws/?img=plug-green&v=5'))}",
+              "source": "${(DS_Tesla && DS_Tesla.car1StateText ? (DS_Tesla.car1StateText == 'Lädt gerade' ? true : (DS_Tesla.car1ChargeIcon == 'bolt' ? true : false)) : (payload.tesla && payload.tesla.car1StateText == 'Lädt gerade' ? true : (payload.tesla && payload.tesla.car1ChargeIcon == 'bolt' ? true : false))) ? 'https://YOUR-LAMBDA-URL.lambda-url.eu-west-1.on.aws/?img=bolt-yellow&v=4' : 'https://YOUR-LAMBDA-URL.lambda-url.eu-west-1.on.aws/?img=plug-green&v=6'}",
               "scale": "best-fit",
               "align": "center",
-              "id": "car1ChargeSymbolV3",
+              "id": "car1ChargeSymbolV4",
               "opacity": 1,
-              "when": "${(DS_Tesla && DS_Tesla.car1ChargeIcon) ? true : (payload.tesla && payload.tesla.car1ChargeIcon ? true : false)}",
+              "when": "${DS_Tesla && DS_Tesla.car1StateText ? (DS_Tesla.car1StateText == 'Angesteckt' ? true : (DS_Tesla.car1StateText == 'Lädt gerade' ? true : (DS_Tesla.car1ChargeIcon == 'plug' ? true : (DS_Tesla.car1ChargeIcon == 'bolt' ? true : false)))) : (payload.tesla && payload.tesla.car1StateText == 'Angesteckt' ? true : (payload.tesla && payload.tesla.car1StateText == 'Lädt gerade' ? true : (payload.tesla && payload.tesla.car1ChargeIcon == 'plug' ? true : (payload.tesla && payload.tesla.car1ChargeIcon == 'bolt' ? true : false))))}",
               "onMount": [
                {
                 "type": "AnimateItem",
-                "componentId": "car1ChargeSymbolV3",
+                "componentId": "car1ChargeSymbolV4",
                 "duration": 700,
                 "repeatCount": 1000000,
                 "repeatMode": "reverse",
-                "sequencer": "anim_car1ChargeSymbolV3",
+                "sequencer": "anim_car1ChargeSymbolV4",
                 "value": [
                  {
                   "property": "opacity",
@@ -201,7 +201,7 @@
                   "to": 1
                  }
                 ],
-                "when": "${(DS_Tesla && DS_Tesla.car1ChargeIcon == 'bolt') ? true : (payload.tesla && payload.tesla.car1ChargeIcon == 'bolt' ? true : false)}"
+                "when": "${DS_Tesla && DS_Tesla.car1StateText ? (DS_Tesla.car1StateText == 'Lädt gerade' ? true : (DS_Tesla.car1ChargeIcon == 'bolt' ? true : false)) : (payload.tesla && payload.tesla.car1StateText == 'Lädt gerade' ? true : (payload.tesla && payload.tesla.car1ChargeIcon == 'bolt' ? true : false))}"
                }
               ],
               "backgroundColor": "#063B2A",
@@ -430,7 +430,7 @@
          }
         ],
         "shrink": 0,
-        "when": "${DS_Tesla && DS_Tesla.car1ChargeIcon == 'bolt' ? true : (payload.tesla && payload.tesla.car1ChargeIcon == 'bolt' ? true : false)}"
+        "when": "${DS_Tesla && DS_Tesla.car1StateText ? (DS_Tesla.car1StateText == 'Lädt gerade' ? true : (DS_Tesla.car1ChargeIcon == 'bolt' ? true : false)) : (payload.tesla && payload.tesla.car1StateText == 'Lädt gerade' ? true : (payload.tesla && payload.tesla.car1ChargeIcon == 'bolt' ? true : false))}"
        },
        {
         "type": "Container",
@@ -531,7 +531,7 @@
          }
         ],
         "shrink": 0,
-        "when": "${DS_Tesla && DS_Tesla.car1ChargeIcon == 'bolt' ? false : (payload.tesla && payload.tesla.car1ChargeIcon == 'bolt' ? false : true)}"
+        "when": "${(DS_Tesla && DS_Tesla.car1StateText ? (DS_Tesla.car1StateText == 'Lädt gerade' ? true : (DS_Tesla.car1ChargeIcon == 'bolt' ? true : false)) : (payload.tesla && payload.tesla.car1StateText == 'Lädt gerade' ? true : (payload.tesla && payload.tesla.car1ChargeIcon == 'bolt' ? true : false))) ? false : true}"
        },
        {
         "type": "Container",
@@ -631,20 +631,20 @@
               "width": "24dp",
               "height": "28dp",
               "shrink": 0,
-              "source": "${DS_Tesla && DS_Tesla.car2ChargeIcon == 'bolt' ? 'https://YOUR-LAMBDA-URL.lambda-url.eu-west-1.on.aws/?img=bolt-yellow&v=3' : (DS_Tesla && DS_Tesla.car2ChargeIcon == 'plug' ? 'https://YOUR-LAMBDA-URL.lambda-url.eu-west-1.on.aws/?img=plug-green&v=5' : (payload.tesla && payload.tesla.car2ChargeIcon == 'bolt' ? 'https://YOUR-LAMBDA-URL.lambda-url.eu-west-1.on.aws/?img=bolt-yellow&v=3' : 'https://YOUR-LAMBDA-URL.lambda-url.eu-west-1.on.aws/?img=plug-green&v=5'))}",
+              "source": "${(DS_Tesla && DS_Tesla.car2StateText ? (DS_Tesla.car2StateText == 'Lädt gerade' ? true : (DS_Tesla.car2ChargeIcon == 'bolt' ? true : false)) : (payload.tesla && payload.tesla.car2StateText == 'Lädt gerade' ? true : (payload.tesla && payload.tesla.car2ChargeIcon == 'bolt' ? true : false))) ? 'https://YOUR-LAMBDA-URL.lambda-url.eu-west-1.on.aws/?img=bolt-yellow&v=4' : 'https://YOUR-LAMBDA-URL.lambda-url.eu-west-1.on.aws/?img=plug-green&v=6'}",
               "scale": "best-fit",
               "align": "center",
-              "id": "car2ChargeSymbolV3",
+              "id": "car2ChargeSymbolV4",
               "opacity": 1,
-              "when": "${(DS_Tesla && DS_Tesla.car2ChargeIcon) ? true : (payload.tesla && payload.tesla.car2ChargeIcon ? true : false)}",
+              "when": "${DS_Tesla && DS_Tesla.car2StateText ? (DS_Tesla.car2StateText == 'Angesteckt' ? true : (DS_Tesla.car2StateText == 'Lädt gerade' ? true : (DS_Tesla.car2ChargeIcon == 'plug' ? true : (DS_Tesla.car2ChargeIcon == 'bolt' ? true : false)))) : (payload.tesla && payload.tesla.car2StateText == 'Angesteckt' ? true : (payload.tesla && payload.tesla.car2StateText == 'Lädt gerade' ? true : (payload.tesla && payload.tesla.car2ChargeIcon == 'plug' ? true : (payload.tesla && payload.tesla.car2ChargeIcon == 'bolt' ? true : false))))}",
               "onMount": [
                {
                 "type": "AnimateItem",
-                "componentId": "car2ChargeSymbolV3",
+                "componentId": "car2ChargeSymbolV4",
                 "duration": 700,
                 "repeatCount": 1000000,
                 "repeatMode": "reverse",
-                "sequencer": "anim_car2ChargeSymbolV3",
+                "sequencer": "anim_car2ChargeSymbolV4",
                 "value": [
                  {
                   "property": "opacity",
@@ -652,7 +652,7 @@
                   "to": 1
                  }
                 ],
-                "when": "${(DS_Tesla && DS_Tesla.car2ChargeIcon == 'bolt') ? true : (payload.tesla && payload.tesla.car2ChargeIcon == 'bolt' ? true : false)}"
+                "when": "${DS_Tesla && DS_Tesla.car2StateText ? (DS_Tesla.car2StateText == 'Lädt gerade' ? true : (DS_Tesla.car2ChargeIcon == 'bolt' ? true : false)) : (payload.tesla && payload.tesla.car2StateText == 'Lädt gerade' ? true : (payload.tesla && payload.tesla.car2ChargeIcon == 'bolt' ? true : false))}"
                }
               ],
               "backgroundColor": "#063B2A",
@@ -881,7 +881,7 @@
          }
         ],
         "shrink": 0,
-        "when": "${DS_Tesla && DS_Tesla.car2ChargeIcon == 'bolt' ? true : (payload.tesla && payload.tesla.car2ChargeIcon == 'bolt' ? true : false)}"
+        "when": "${DS_Tesla && DS_Tesla.car2StateText ? (DS_Tesla.car2StateText == 'Lädt gerade' ? true : (DS_Tesla.car2ChargeIcon == 'bolt' ? true : false)) : (payload.tesla && payload.tesla.car2StateText == 'Lädt gerade' ? true : (payload.tesla && payload.tesla.car2ChargeIcon == 'bolt' ? true : false))}"
        },
        {
         "type": "Container",
@@ -982,7 +982,7 @@
          }
         ],
         "shrink": 0,
-        "when": "${DS_Tesla && DS_Tesla.car2ChargeIcon == 'bolt' ? false : (payload.tesla && payload.tesla.car2ChargeIcon == 'bolt' ? false : true)}"
+        "when": "${(DS_Tesla && DS_Tesla.car2StateText ? (DS_Tesla.car2StateText == 'Lädt gerade' ? true : (DS_Tesla.car2ChargeIcon == 'bolt' ? true : false)) : (payload.tesla && payload.tesla.car2StateText == 'Lädt gerade' ? true : (payload.tesla && payload.tesla.car2ChargeIcon == 'bolt' ? true : false))) ? false : true}"
        },
        {
         "type": "Container",

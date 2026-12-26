@@ -1,3 +1,29 @@
+## Plug-Fix v4 26.12. – Simulator zeigt auch keinen Plug (Code-Ursache gefunden)
+Simulator-Screenshot v3: Model Y 86 % «Angesteckt», kein Plug.
+Ursache: In der Alexa Console liegt als Datasource noch ein ALTES
+Sample (28 %/86 %, 16:52) OHNE `carXChargeIcon` – das Feld gibt es
+erst seit 25.12. abends. Das Icon-`when` hing nur an diesem Feld,
+also Simulator = kein Plug. Unsere `widget-datasource.json` im
+Paket war neuer, wurde aber nie in die Console uebernommen
+(bisher nur Dokument ersetzt). Gleicher Mechanismus kann Show 15
+treffen, falls dort ein alter DataStore-Stand ohne Feld gerendert wird.
+Fix v4: Icon wird aus `carXStateText` abgeleitet («Angesteckt» =
+Plug, «Lädt gerade» = Blitz), Feld existiert in ALLEN Datenstaenden;
+`carXChargeIcon` bleibt als Zusatz. DataStore hat Prioritaet vor
+Sample (live «Nicht angesteckt» zeigt nie Sample-Plug).
+Versionsstempel «v4», IDs ChargeSymbolV4, Cache plug v6/bolt v4.
+Datasource-Datei auf Simulator-Szenario MIT neuen Feldern gebracht.
+Tests 11/11 inkl. Ausdruck-Simulation: altes Sample ohne Icon ->
+Plug sichtbar; ladend -> Blitz+Animation; DS nicht angesteckt ->
+kein Icon. Vorschau preview-tesla-plug-fix-v4.png (aus echter
+Dokument-Logik evaluiert).
+Install 3 Schritte, kein NAS:
+1) Lambda-Zip Deploy (Code unveraendert, frisch gepackt).
+2) Dokument ersetzen -> Build.
+3) **Datasource in Console ebenfalls ersetzen**
+   (widget/widget-datasource.json) -> Simulator muss Plug zeigen,
+   dann Send an Show 15 UND 10. Foto: «v4» oben + Plug?
+
 ## Plug-Fix v3 26.12. – Echo Show 15 zeigt Plug nicht, Echo 10 schon
 Nach Neustart, Widget entfernen/neu, 2× Send: Show 15 kein Plug,
 Show 10 ok. Verdacht: (1) Show 15 cached altes Dokument, oder
