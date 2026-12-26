@@ -1,30 +1,3 @@
-## Fix v10 26.12. – exakte v6-Iconlogik zurueck, nur Balken-Basis separat
-Live v9 Echo 15: Model X 65 % «Lädt gerade», KEIN Blitz. Diff
-v6 (333e4db, Blitz live sichtbar) vs v9 semantisch: Icon-Logik
-identisch, nur IDs V6->V9, Cache bolt v6->v9/plug v8->v11/
-transparent v2->v5, Stempel, plus rootV9-ID-Rest aus v7.
-v10 = Dokument aus exaktem v6-Stand: Bolt-/Plug-Knoten
-byte-identisch zu v6 (IDs SymbolV6, Cache bolt v6/plug v8/
-transparent v2, AnimateItem 700ms/repeat 1e6/reverse/0.35->1,
-kein root-ID, kein handleTick/Sequential/blinkPhase).
-Einzige Aenderungen vs v6: Stempel «v10» + Ladebalken-Basis
-opacity konstant 1 statt 0.35 beim Laden (Puls-Overlay separat
-darueber wie v6, nur ladend farbig; Basis wird nie gedimmt/
-versteckt, Blitz nicht angefasst). Lambda-Zip unveraendert mit
-Spark-Endpunkt (?spark=, sparkpng.js).
-Selbst geprueft vor Uebergabe: Icon-Endpunkte live GET
-bolt-yellow&v=6 / plug-green&v=8 / transparent&v=2 = 200
-image/png, 480x480 dekodierbar (transparent Alpha 0);
-?spark= live noch 401 (Spark-Lambda live noch nicht deployt,
-Zip enthaelt ihn). Dokument-Logik alle 3x3 Zustands-Kombos
-beide Autos + DS-vor-Sample + Simulator-Sample exakt
-(car1 kein Icon, car2 Plug) in Tests simuliert. Tests 15/15
-gruen inkl. Spark-Endpunkt-Test. Vorschau preview-tesla-v10.png
-(= v6-Vorschau, Icons identisch).
-Install: 1) Lambda-Zip Deploy (Spark). 2) Dokument ersetzen
-Build. 3) Datasource optional (Simulator). Send Show 15 UND 10.
-Foto: «v10» + Blitz beim Laden. NICHT live verifiziert.
-
 ## Anim-Fix v9 26.12. – exakter frueherer Blink-Mechanismus zurueck
 Markus: Blinken ging live frueher (Model Y). Git-Vergleich
 (f41beeb..333e4db/v6): Mechanismus war immer gleich – direktes
@@ -256,7 +229,7 @@ nur die Weitergabe ans Tesla-Banner fehlt.
    (Datasource nur für die Vorschau, nicht nötig live.)
 3. **Solar-Lambda (AWS):** `solar-lambda.zip` in der Solar-Funktion
    hochladen → Deploy. Dann Konfiguration → Umgebungsvariablen:
-   - `TESLA_LAMBDA_URL` = https://YOUR-LAMBDA-URL/
+   - `TESLA_LAMBDA_URL` = https://TESLA-LAMBDA-URL-PLATZHALTER/
    - `TESLA_PUSH_SECRET` = exakt derselbe Wert wie `PUSH_SECRET`
      in der Tesla-Lambda (selber eintragen, nie in den Chat).
 4. **Optional Solar-Widget:** Dokument durch

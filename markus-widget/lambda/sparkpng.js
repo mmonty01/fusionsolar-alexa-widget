@@ -1,8 +1,8 @@
 'use strict';
 /** Sparkline als PNG (reines JS, keine Dependencies) statt AVG/VectorGraphic:
  *  AVG-Kurven wurden live auf Echo Show 15 nicht gerendert (26.12.2026,
- *  Achsen da, Kurven leer). PNG per HTTPS-Endpunkt (Tesla-Lambda ?spark=...), weil APL Image
- *  data:-URIs nicht rendert (Simulator-Befund 26.12.2026). 600x56, Kurve + Flaeche + Gridlines. */
+ *  Achsen da, Kurven leer). PNG als data:-URI im DataStore, gleiches
+ *  Prinzip wie Tesla-Icons. 600x56, Kurve + Flaeche + Gridlines. */
 const zlib = require('zlib');
 const CRC_T = Array.from({length:256},(_,n)=>{let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;return c>>>0;});
 function crc32(buf){let c=0xFFFFFFFF;for(const b of buf)c=CRC_T[(c^b)&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
@@ -11,7 +11,7 @@ function chunk(type,data){const len=Buffer.alloc(4);len.writeUInt32BE(data.lengt
   return Buffer.concat([len,td,crc]);}
 function hexRgb(h){const m=/^#?([0-9a-f]{6})$/i.exec(h||'');const n=m?parseInt(m[1],16):0x9AA3B2;
   return [(n>>16)&255,(n>>8)&255,n&255];}
-function sparkPngBuffer(values,colorHex){
+function sparkPngDataUri(values,colorHex){
   const W=600,H=56,px=new Uint8Array(W*H*4); // transparent
   const set=(x,y,r,g,b,a)=>{if(x<0||y<0||x>=W||y>=H)return;const i=(y*W+x)*4;
     const sa=a/255,da=px[i+3]/255,oa=sa+da*(1-sa);if(!oa)return;
@@ -46,9 +46,6 @@ function sparkPngBuffer(values,colorHex){
   ihdr[8]=8;ihdr[9]=6; // 8bit RGBA
   const png=Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),
     chunk('IHDR',ihdr),chunk('IDAT',zlib.deflateSync(raw,{level:9})),chunk('IEND',Buffer.alloc(0))]);
-  return png;
+  return 'data:image/png;base64,'+png.toString('base64');
 }
-function sparkPngDataUri(values,colorHex){
-  return 'data:image/png;base64,'+sparkPngBuffer(values,colorHex).toString('base64');
-}
-module.exports={sparkPngBuffer,sparkPngDataUri};
+module.exports={sparkPngDataUri};
