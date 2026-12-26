@@ -1,3 +1,29 @@
+## Anim-Fix v9 26.12. – exakter frueherer Blink-Mechanismus zurueck
+Markus: Blinken ging live frueher (Model Y). Git-Vergleich
+(f41beeb..333e4db/v6): Mechanismus war immer gleich – direktes
+AnimateItem im Komponenten-onMount, sequencer AM Command,
+duration 700, repeatCount 1000000, repeatMode reverse, opacity
+0.35->1, Komponenten-opacity konstant 1, kein Dokument-onMount,
+kein handleTick. v7 (e578bc7) aenderte fuenf Dinge gleichzeitig:
+Sequential-Wrapper (sequencer verschoben), Dokument-onMount
+Parallel doppelt, handleTick+SetValue, opacity an blinkPhase
+gebunden, 600ms/10000/easing linear/from 0.15. Ergebnis live:
+Blitz weg. Wahrscheinlichste Ursache: gebundene opacity
+(blinkPhase) + AnimateItem treiben dieselbe Property, Phase
+undefiniert/stuck -> unsichtbar; Sequential-Wrapper im Widget-
+onMount zusaetzlich unbewiesen. v9 stellt exakt den frueheren
+Command wieder her (Blitz + Balken-Puls-Overlay wie v6, Basis
+gedimmt 0.35 beim Laden), State-/Source-Logik von v8 bleibt
+(Plug korrekt, DS strikt). Stempel v9, IDs SymbolV9, Cache
+bolt v9/plug v11/transparent v5. Lambda-Zip unveraendert mit
+Spark-Endpunkt. Tests 14/14 + Spark-Test gruen, Vorschau
+preview-tesla-anim-v9.png. Install: Lambda-Zip Deploy,
+Dokument ersetzen Build, Datasource ersetzen, Send Show 15
+UND 10. Foto/Video: v9 + Blitz/Balken blinken beim Laden.
+Ehrlich: v6 hatte denselben Command und blinkte um 11:45
+sichtbar nicht – ob es nach Send/Neumount wieder blinkt,
+zeigt nur Live; sichtbar bleibt Blitz in jedem Fall (opacity 1).
+
 ## Anim-Fix v8 26.12. 11:53 – v7 versteckte Blitz live, Animation raus
 Live v7 Echo 15: Model X 64 % «Lädt gerade», Blitz WEG, nichts
 blinkt, Solar-Banner «warte auf Daten» (Lambda-Neustart, Cache leer).
