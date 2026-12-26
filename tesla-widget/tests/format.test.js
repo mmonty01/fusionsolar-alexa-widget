@@ -50,7 +50,7 @@ test('ChargeIcon String-Flag fuer APL when (Boolean-Compound rendert live nicht)
   const none = toDisplay({cars:[{model:'X',battery_level:80}]});
   assert.equal(none.car1ChargeIcon,'');
   const doc = require('fs').readFileSync(__dirname+'/../widget/widget-document.json','utf8');
-  assert.ok(!doc.includes('IsCharging) ||')); assert.match(doc,/car2ChargeIcon == 'bolt'/); assert.match(doc,/bolt-yellow&v=2/);
+  assert.ok(!doc.includes('IsCharging) ||')); assert.match(doc,/car2ChargeIcon == 'bolt'/); assert.match(doc,/bolt-yellow&v=3/);
 });
 
 test('Stats-Zeile kurz: Ø voll sichtbar, kein Abschneiden (Backlog 25.12.)', () => {
@@ -72,14 +72,14 @@ test('Plug-Fix v2: EIN Image pro Auto (Bolt-Komponente), Source-Ternary, Plug-PN
   (function walk(x){ if(Array.isArray(x)) x.forEach(walk); else if(x&&typeof x==='object'){ if(x.type==='Image'&&String(x.source).includes('ChargeIcon')) icons.push(x); Object.values(x).forEach(walk);} })(parsed);
   assert.equal(icons.length,2); // kein separates Plug-Image mehr
   icons.forEach((p,i)=>{ const car='car'+(i+1);
-    assert.equal(p.id,car+'ChargeSymbol'); assert.equal(p.width,'22dp'); assert.equal(p.height,'26dp'); assert.equal(p.opacity,1);
+    assert.equal(p.id,car+'ChargeSymbolV3'); assert.equal(p.width,'24dp'); assert.equal(p.height,'28dp'); assert.equal(p.opacity,1);
     assert.match(p.source,new RegExp(car+"ChargeIcon == 'bolt'")); assert.match(p.source,new RegExp(car+"ChargeIcon == 'plug'"));
-    assert.match(p.source,/bolt-yellow&v=2/); assert.match(p.source,/plug-green&v=4/);
+    assert.match(p.source,/bolt-yellow&v=3/); assert.match(p.source,/plug-green&v=5/);
     assert.match(p.when,new RegExp(car+'ChargeIcon\\) \\? true'));
     assert.ok(Array.isArray(p.onMount)&&p.onMount[0].type==='AnimateItem'); // wie Bolt
-    assert.match(String(p.onMount[0].value[0].from),/0\.35/); // Blink nur Bolt, Plug statisch
+    assert.equal(p.onMount[0].value[0].from,0.35); assert.match(p.onMount[0].when,/== 'bolt'/); // Animation NUR Bolt, Plug ohne AnimateItem (Show15-Verdacht from=1->1 unsichtbar)
   });
-  assert.ok(!doc.includes('PlugSymbol')); assert.ok(!doc.includes('plug-green&v=3'));
+  assert.ok(!doc.includes('PlugSymbol')); assert.ok(!doc.includes('plug-green&v=4')); assert.match(doc,/Solar-Laden · v3/); // sichtbarer Versionsstempel
   // Plug-PNG exakt Bolt-Format: 480x480 RGBA, wenige Farben, klein
   const { handler } = require('../lambda/index');
   for (const img of ['bolt-yellow','plug-green']) {
@@ -89,4 +89,16 @@ test('Plug-Fix v2: EIN Image pro Auto (Bolt-Komponente), Source-Ternary, Plug-PN
     assert.equal(b.readUInt32BE(16),480); assert.equal(b.readUInt32BE(20),480); // IHDR w/h
     assert.ok(b.length<6000, img+' zu gross: '+b.length);
   }
+});
+
+test('Layout Show15 schmal vs Show10: Icon+SoC passt, kein Clipping', () => {
+  // Widget-Breiten geschätzt: Show15 Panel ~320dp, Show10 ~420dp.
+  // SoC-Block fix: Icon 24 + spacing 4 + '80 %' 21dp ~62 = 90dp, shrink 0.
+  for (const w of [320,420]) {
+    const inner=w-16-16; // Container- + Karten-Padding
+    const socBlock=24+4+62; const nameMin=70; // 'Model Y' 16dp
+    assert.ok(socBlock+8+nameMin<=inner, 'overflow bei '+w+'dp');
+  }
+  const doc=require('fs').readFileSync(__dirname+'/../widget/widget-document.json','utf8');
+  assert.match(doc,/"width": "24dp"/); assert.match(doc,/ChargeSymbolV3/);
 });

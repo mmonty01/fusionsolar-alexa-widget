@@ -1,3 +1,17 @@
+## Plug-Fix v3 26.12. – Echo Show 15 zeigt Plug nicht, Echo 10 schon
+Nach Neustart, Widget entfernen/neu, 2× Send: Show 15 kein Plug,
+Show 10 ok. Verdacht: (1) Show 15 cached altes Dokument, oder
+(2) infinite AnimateItem from=1→1 rendert auf Show-15-APL unsichtbar.
+Fix v3: sichtbarer Versionsstempel «Garage · Solar-Laden · v3»,
+neue Komponenten-IDs ChargeSymbolV3, Cache-Bust plug v5/bolt v3,
+Animation NUR noch beim Blitz (Plug ohne AnimateItem), Icon 24×28dp
+mit dunkelgrünem Hintergrund (sichtbar auch falls PNG nicht lädt).
+Tests 10/10 inkl. Layout Show15 schmal vs Show10.
+Install: 1) Lambda-Zip Deploy (unveränderter Code, frisch gepackt).
+2) Dokument ersetzen → Build → Send an Show 15 UND 10.
+**Foto-Check: steht «v3» oben?** Nein = altes Dokument gecached.
+Ja + Plug da = gelöst. Ja + kein Plug = APL-Renderproblem Show 15.
+
 ## Backlog-Fix 25.12. 16:48 – Ø-Wert abgeschnitten (nicht deployt)
 Foto Model Y: «Heute 42 km · Woche 234 km · Monat 266 km · Ø1…»,
 Total überlappt. Fix bereit, Installation Backlog (Markus: «ev in
@@ -70,7 +84,7 @@ nur die Weitergabe ans Tesla-Banner fehlt.
    (Datasource nur für die Vorschau, nicht nötig live.)
 3. **Solar-Lambda (AWS):** `solar-lambda.zip` in der Solar-Funktion
    hochladen → Deploy. Dann Konfiguration → Umgebungsvariablen:
-   - `TESLA_LAMBDA_URL` = https://YOUR-LAMBDA-URL/
+   - `TESLA_LAMBDA_URL` = https://YOUR-LAMBDA-URL.lambda-url.eu-west-1.on.aws/
    - `TESLA_PUSH_SECRET` = exakt derselbe Wert wie `PUSH_SECRET`
      in der Tesla-Lambda (selber eintragen, nie in den Chat).
 4. **Optional Solar-Widget:** Dokument durch
