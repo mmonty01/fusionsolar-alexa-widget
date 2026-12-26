@@ -66,7 +66,7 @@
          },
          {
           "type": "Text",
-          "text": "Garage · Solar-Laden · v6",
+          "text": "Garage · Solar-Laden · v7",
           "fontSize": "10.5dp",
           "color": "#D7DCE5",
           "fontWeight": "normal",
@@ -188,10 +188,10 @@
                 "position": "absolute",
                 "left": 0,
                 "top": 0,
-                "source": "${(((DS_Tesla && DS_Tesla.updatedAt) ? DS_Tesla.car1StateText : (payload.tesla ? payload.tesla.car1StateText : '')) == 'Angesteckt' ? true : (((DS_Tesla && DS_Tesla.updatedAt) ? DS_Tesla.car1StateText : (payload.tesla ? payload.tesla.car1StateText : '')) ? false : (((DS_Tesla && DS_Tesla.updatedAt) ? DS_Tesla.car1ChargeIcon : (payload.tesla ? payload.tesla.car1ChargeIcon : '')) == 'plug' ? true : false))) ? 'https://YOUR-LAMBDA-URL.lambda-url.eu-west-1.on.aws/?img=plug-green&v=8' : 'https://YOUR-LAMBDA-URL.lambda-url.eu-west-1.on.aws/?img=transparent&v=2'}",
+                "source": "${(((DS_Tesla && DS_Tesla.updatedAt) ? DS_Tesla.car1StateText : (payload.tesla ? payload.tesla.car1StateText : '')) == 'Angesteckt' ? true : (((DS_Tesla && DS_Tesla.updatedAt) ? DS_Tesla.car1StateText : (payload.tesla ? payload.tesla.car1StateText : '')) ? false : (((DS_Tesla && DS_Tesla.updatedAt) ? DS_Tesla.car1ChargeIcon : (payload.tesla ? payload.tesla.car1ChargeIcon : '')) == 'plug' ? true : false))) ? 'https://YOUR-LAMBDA-URL' : 'https://YOUR-LAMBDA-URL'}",
                 "scale": "best-fit",
                 "align": "center",
-                "id": "car1PlugSymbolV6",
+                "id": "car1PlugSymbolV7",
                 "opacity": "${(((DS_Tesla && DS_Tesla.updatedAt) ? DS_Tesla.car1StateText : (payload.tesla ? payload.tesla.car1StateText : '')) == 'Angesteckt' ? true : (((DS_Tesla && DS_Tesla.updatedAt) ? DS_Tesla.car1StateText : (payload.tesla ? payload.tesla.car1StateText : '')) ? false : (((DS_Tesla && DS_Tesla.updatedAt) ? DS_Tesla.car1ChargeIcon : (payload.tesla ? payload.tesla.car1ChargeIcon : '')) == 'plug' ? true : false))) ? 1 : 0}"
                },
                {
@@ -201,24 +201,30 @@
                 "position": "absolute",
                 "left": 0,
                 "top": 0,
-                "source": "${(((DS_Tesla && DS_Tesla.updatedAt) ? DS_Tesla.car1StateText : (payload.tesla ? payload.tesla.car1StateText : '')) == 'Lädt gerade' ? true : (((DS_Tesla && DS_Tesla.updatedAt) ? DS_Tesla.car1StateText : (payload.tesla ? payload.tesla.car1StateText : '')) ? false : (((DS_Tesla && DS_Tesla.updatedAt) ? DS_Tesla.car1ChargeIcon : (payload.tesla ? payload.tesla.car1ChargeIcon : '')) == 'bolt' ? true : false))) ? 'https://YOUR-LAMBDA-URL.lambda-url.eu-west-1.on.aws/?img=bolt-yellow&v=6' : 'https://YOUR-LAMBDA-URL.lambda-url.eu-west-1.on.aws/?img=transparent&v=2'}",
+                "source": "${(((DS_Tesla && DS_Tesla.updatedAt) ? DS_Tesla.car1StateText : (payload.tesla ? payload.tesla.car1StateText : '')) == 'Lädt gerade' ? true : (((DS_Tesla && DS_Tesla.updatedAt) ? DS_Tesla.car1StateText : (payload.tesla ? payload.tesla.car1StateText : '')) ? false : (((DS_Tesla && DS_Tesla.updatedAt) ? DS_Tesla.car1ChargeIcon : (payload.tesla ? payload.tesla.car1ChargeIcon : '')) == 'bolt' ? true : false))) ? 'https://YOUR-LAMBDA-URL' : 'https://YOUR-LAMBDA-URL'}",
                 "scale": "best-fit",
                 "align": "center",
-                "id": "car1BoltSymbolV6",
-                "opacity": 1,
+                "id": "car1BoltSymbolV7",
+                "opacity": "${blinkPhase == 0 ? 0.25 : 1}",
                 "onMount": [
                  {
-                  "type": "AnimateItem",
-                  "componentId": "car1BoltSymbolV6",
-                  "duration": 700,
-                  "repeatCount": 1000000,
-                  "repeatMode": "reverse",
-                  "sequencer": "anim_car1BoltSymbolV6",
-                  "value": [
+                  "type": "Sequential",
+                  "sequencer": "anim_car1BoltSymbolV7",
+                  "commands": [
                    {
-                    "property": "opacity",
-                    "from": 0.35,
-                    "to": 1
+                    "type": "AnimateItem",
+                    "componentId": "car1BoltSymbolV7",
+                    "duration": 600,
+                    "repeatCount": 10000,
+                    "repeatMode": "reverse",
+                    "easing": "linear",
+                    "value": [
+                     {
+                      "property": "opacity",
+                      "from": 0.15,
+                      "to": 1
+                     }
+                    ]
                    }
                   ]
                  }
@@ -269,7 +275,7 @@
           "position": "absolute",
           "left": 0,
           "top": 0,
-          "source": "https://YOUR-LAMBDA-URL.lambda-url.eu-west-1.on.aws/?img=model-x",
+          "source": "https://YOUR-LAMBDA-URL",
           "scale": "best-fit",
           "align": "center",
           "borderRadius": "10dp"
@@ -360,7 +366,7 @@
              "height": "7dp",
              "borderRadius": "999dp",
              "backgroundColor": "${((DS_Tesla && DS_Tesla.updatedAt) ? (DS_Tesla.car1SocColor ? DS_Tesla.car1SocColor : '#2EE66B') : (payload.tesla && payload.tesla.car1SocColor ? payload.tesla.car1SocColor : '#2EE66B'))}",
-             "id": "car1SocBarBaseV6",
+             "id": "car1SocBarBaseV7",
              "opacity": "${(((DS_Tesla && DS_Tesla.updatedAt) ? DS_Tesla.car1StateText : (payload.tesla ? payload.tesla.car1StateText : '')) == 'Lädt gerade' ? true : (((DS_Tesla && DS_Tesla.updatedAt) ? DS_Tesla.car1StateText : (payload.tesla ? payload.tesla.car1StateText : '')) ? false : (((DS_Tesla && DS_Tesla.updatedAt) ? DS_Tesla.car1ChargeIcon : (payload.tesla ? payload.tesla.car1ChargeIcon : '')) == 'bolt' ? true : false))) ? 0.35 : 1}"
             },
             {
@@ -372,21 +378,27 @@
              "height": "7dp",
              "borderRadius": "999dp",
              "backgroundColor": "${(((DS_Tesla && DS_Tesla.updatedAt) ? DS_Tesla.car1StateText : (payload.tesla ? payload.tesla.car1StateText : '')) == 'Lädt gerade' ? true : (((DS_Tesla && DS_Tesla.updatedAt) ? DS_Tesla.car1StateText : (payload.tesla ? payload.tesla.car1StateText : '')) ? false : (((DS_Tesla && DS_Tesla.updatedAt) ? DS_Tesla.car1ChargeIcon : (payload.tesla ? payload.tesla.car1ChargeIcon : '')) == 'bolt' ? true : false))) ? ((DS_Tesla && DS_Tesla.updatedAt) ? (DS_Tesla.car1SocColor ? DS_Tesla.car1SocColor : '#2EE66B') : (payload.tesla && payload.tesla.car1SocColor ? payload.tesla.car1SocColor : '#2EE66B')) : '#00000000'}",
-             "id": "car1SocBarPulseV6",
-             "opacity": 1,
+             "id": "car1SocBarPulseV7",
+             "opacity": "${blinkPhase == 0 ? 0.25 : 1}",
              "onMount": [
               {
-               "type": "AnimateItem",
-               "componentId": "car1SocBarPulseV6",
-               "duration": 700,
-               "repeatCount": 1000000,
-               "repeatMode": "reverse",
-               "sequencer": "anim_car1SocBarPulseV6",
-               "value": [
+               "type": "Sequential",
+               "sequencer": "anim_car1SocBarPulseV7",
+               "commands": [
                 {
-                 "property": "opacity",
-                 "from": 0.35,
-                 "to": 1
+                 "type": "AnimateItem",
+                 "componentId": "car1SocBarPulseV7",
+                 "duration": 600,
+                 "repeatCount": 10000,
+                 "repeatMode": "reverse",
+                 "easing": "linear",
+                 "value": [
+                  {
+                   "property": "opacity",
+                   "from": 0.15,
+                   "to": 1
+                  }
+                 ]
                 }
                ]
               }
@@ -681,10 +693,10 @@
                 "position": "absolute",
                 "left": 0,
                 "top": 0,
-                "source": "${(((DS_Tesla && DS_Tesla.updatedAt) ? DS_Tesla.car2StateText : (payload.tesla ? payload.tesla.car2StateText : '')) == 'Angesteckt' ? true : (((DS_Tesla && DS_Tesla.updatedAt) ? DS_Tesla.car2StateText : (payload.tesla ? payload.tesla.car2StateText : '')) ? false : (((DS_Tesla && DS_Tesla.updatedAt) ? DS_Tesla.car2ChargeIcon : (payload.tesla ? payload.tesla.car2ChargeIcon : '')) == 'plug' ? true : false))) ? 'https://YOUR-LAMBDA-URL.lambda-url.eu-west-1.on.aws/?img=plug-green&v=8' : 'https://YOUR-LAMBDA-URL.lambda-url.eu-west-1.on.aws/?img=transparent&v=2'}",
+                "source": "${(((DS_Tesla && DS_Tesla.updatedAt) ? DS_Tesla.car2StateText : (payload.tesla ? payload.tesla.car2StateText : '')) == 'Angesteckt' ? true : (((DS_Tesla && DS_Tesla.updatedAt) ? DS_Tesla.car2StateText : (payload.tesla ? payload.tesla.car2StateText : '')) ? false : (((DS_Tesla && DS_Tesla.updatedAt) ? DS_Tesla.car2ChargeIcon : (payload.tesla ? payload.tesla.car2ChargeIcon : '')) == 'plug' ? true : false))) ? 'https://YOUR-LAMBDA-URL' : 'https://YOUR-LAMBDA-URL'}",
                 "scale": "best-fit",
                 "align": "center",
-                "id": "car2PlugSymbolV6",
+                "id": "car2PlugSymbolV7",
                 "opacity": "${(((DS_Tesla && DS_Tesla.updatedAt) ? DS_Tesla.car2StateText : (payload.tesla ? payload.tesla.car2StateText : '')) == 'Angesteckt' ? true : (((DS_Tesla && DS_Tesla.updatedAt) ? DS_Tesla.car2StateText : (payload.tesla ? payload.tesla.car2StateText : '')) ? false : (((DS_Tesla && DS_Tesla.updatedAt) ? DS_Tesla.car2ChargeIcon : (payload.tesla ? payload.tesla.car2ChargeIcon : '')) == 'plug' ? true : false))) ? 1 : 0}"
                },
                {
@@ -694,24 +706,30 @@
                 "position": "absolute",
                 "left": 0,
                 "top": 0,
-                "source": "${(((DS_Tesla && DS_Tesla.updatedAt) ? DS_Tesla.car2StateText : (payload.tesla ? payload.tesla.car2StateText : '')) == 'Lädt gerade' ? true : (((DS_Tesla && DS_Tesla.updatedAt) ? DS_Tesla.car2StateText : (payload.tesla ? payload.tesla.car2StateText : '')) ? false : (((DS_Tesla && DS_Tesla.updatedAt) ? DS_Tesla.car2ChargeIcon : (payload.tesla ? payload.tesla.car2ChargeIcon : '')) == 'bolt' ? true : false))) ? 'https://YOUR-LAMBDA-URL.lambda-url.eu-west-1.on.aws/?img=bolt-yellow&v=6' : 'https://YOUR-LAMBDA-URL.lambda-url.eu-west-1.on.aws/?img=transparent&v=2'}",
+                "source": "${(((DS_Tesla && DS_Tesla.updatedAt) ? DS_Tesla.car2StateText : (payload.tesla ? payload.tesla.car2StateText : '')) == 'Lädt gerade' ? true : (((DS_Tesla && DS_Tesla.updatedAt) ? DS_Tesla.car2StateText : (payload.tesla ? payload.tesla.car2StateText : '')) ? false : (((DS_Tesla && DS_Tesla.updatedAt) ? DS_Tesla.car2ChargeIcon : (payload.tesla ? payload.tesla.car2ChargeIcon : '')) == 'bolt' ? true : false))) ? 'https://YOUR-LAMBDA-URL' : 'https://YOUR-LAMBDA-URL'}",
                 "scale": "best-fit",
                 "align": "center",
-                "id": "car2BoltSymbolV6",
-                "opacity": 1,
+                "id": "car2BoltSymbolV7",
+                "opacity": "${blinkPhase == 0 ? 0.25 : 1}",
                 "onMount": [
                  {
-                  "type": "AnimateItem",
-                  "componentId": "car2BoltSymbolV6",
-                  "duration": 700,
-                  "repeatCount": 1000000,
-                  "repeatMode": "reverse",
-                  "sequencer": "anim_car2BoltSymbolV6",
-                  "value": [
+                  "type": "Sequential",
+                  "sequencer": "anim_car2BoltSymbolV7",
+                  "commands": [
                    {
-                    "property": "opacity",
-                    "from": 0.35,
-                    "to": 1
+                    "type": "AnimateItem",
+                    "componentId": "car2BoltSymbolV7",
+                    "duration": 600,
+                    "repeatCount": 10000,
+                    "repeatMode": "reverse",
+                    "easing": "linear",
+                    "value": [
+                     {
+                      "property": "opacity",
+                      "from": 0.15,
+                      "to": 1
+                     }
+                    ]
                    }
                   ]
                  }
@@ -762,7 +780,7 @@
           "position": "absolute",
           "left": 0,
           "top": 0,
-          "source": "https://YOUR-LAMBDA-URL.lambda-url.eu-west-1.on.aws/?img=model-y",
+          "source": "https://YOUR-LAMBDA-URL",
           "scale": "best-fit",
           "align": "center",
           "borderRadius": "10dp"
@@ -853,7 +871,7 @@
              "height": "7dp",
              "borderRadius": "999dp",
              "backgroundColor": "${((DS_Tesla && DS_Tesla.updatedAt) ? (DS_Tesla.car2SocColor ? DS_Tesla.car2SocColor : '#2EE66B') : (payload.tesla && payload.tesla.car2SocColor ? payload.tesla.car2SocColor : '#2EE66B'))}",
-             "id": "car2SocBarBaseV6",
+             "id": "car2SocBarBaseV7",
              "opacity": "${(((DS_Tesla && DS_Tesla.updatedAt) ? DS_Tesla.car2StateText : (payload.tesla ? payload.tesla.car2StateText : '')) == 'Lädt gerade' ? true : (((DS_Tesla && DS_Tesla.updatedAt) ? DS_Tesla.car2StateText : (payload.tesla ? payload.tesla.car2StateText : '')) ? false : (((DS_Tesla && DS_Tesla.updatedAt) ? DS_Tesla.car2ChargeIcon : (payload.tesla ? payload.tesla.car2ChargeIcon : '')) == 'bolt' ? true : false))) ? 0.35 : 1}"
             },
             {
@@ -865,21 +883,27 @@
              "height": "7dp",
              "borderRadius": "999dp",
              "backgroundColor": "${(((DS_Tesla && DS_Tesla.updatedAt) ? DS_Tesla.car2StateText : (payload.tesla ? payload.tesla.car2StateText : '')) == 'Lädt gerade' ? true : (((DS_Tesla && DS_Tesla.updatedAt) ? DS_Tesla.car2StateText : (payload.tesla ? payload.tesla.car2StateText : '')) ? false : (((DS_Tesla && DS_Tesla.updatedAt) ? DS_Tesla.car2ChargeIcon : (payload.tesla ? payload.tesla.car2ChargeIcon : '')) == 'bolt' ? true : false))) ? ((DS_Tesla && DS_Tesla.updatedAt) ? (DS_Tesla.car2SocColor ? DS_Tesla.car2SocColor : '#2EE66B') : (payload.tesla && payload.tesla.car2SocColor ? payload.tesla.car2SocColor : '#2EE66B')) : '#00000000'}",
-             "id": "car2SocBarPulseV6",
-             "opacity": 1,
+             "id": "car2SocBarPulseV7",
+             "opacity": "${blinkPhase == 0 ? 0.25 : 1}",
              "onMount": [
               {
-               "type": "AnimateItem",
-               "componentId": "car2SocBarPulseV6",
-               "duration": 700,
-               "repeatCount": 1000000,
-               "repeatMode": "reverse",
-               "sequencer": "anim_car2SocBarPulseV6",
-               "value": [
+               "type": "Sequential",
+               "sequencer": "anim_car2SocBarPulseV7",
+               "commands": [
                 {
-                 "property": "opacity",
-                 "from": 0.35,
-                 "to": 1
+                 "type": "AnimateItem",
+                 "componentId": "car2SocBarPulseV7",
+                 "duration": 600,
+                 "repeatCount": 10000,
+                 "repeatMode": "reverse",
+                 "easing": "linear",
+                 "value": [
+                  {
+                   "property": "opacity",
+                   "from": 0.15,
+                   "to": 1
+                  }
+                 ]
                 }
                ]
               }
@@ -1170,8 +1194,119 @@
       ],
       "shrink": 0
      }
+    ],
+    "id": "rootV7",
+    "bind": [
+     {
+      "name": "blinkPhase",
+      "value": 1
+     }
+    ],
+    "handleTick": [
+     {
+      "minimumDelay": 600,
+      "commands": [
+       {
+        "type": "SetValue",
+        "componentId": "rootV7",
+        "property": "blinkPhase",
+        "value": "${blinkPhase == 0 ? 1 : 0}"
+       }
+      ]
+     }
     ]
    }
   ]
- }
+ },
+ "onMount": [
+  {
+   "type": "Parallel",
+   "commands": [
+    {
+     "type": "Sequential",
+     "sequencer": "anim_car1BoltSymbolV7",
+     "commands": [
+      {
+       "type": "AnimateItem",
+       "componentId": "car1BoltSymbolV7",
+       "duration": 600,
+       "repeatCount": 10000,
+       "repeatMode": "reverse",
+       "easing": "linear",
+       "value": [
+        {
+         "property": "opacity",
+         "from": 0.15,
+         "to": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "Sequential",
+     "sequencer": "anim_car1SocBarPulseV7",
+     "commands": [
+      {
+       "type": "AnimateItem",
+       "componentId": "car1SocBarPulseV7",
+       "duration": 600,
+       "repeatCount": 10000,
+       "repeatMode": "reverse",
+       "easing": "linear",
+       "value": [
+        {
+         "property": "opacity",
+         "from": 0.15,
+         "to": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "Sequential",
+     "sequencer": "anim_car2BoltSymbolV7",
+     "commands": [
+      {
+       "type": "AnimateItem",
+       "componentId": "car2BoltSymbolV7",
+       "duration": 600,
+       "repeatCount": 10000,
+       "repeatMode": "reverse",
+       "easing": "linear",
+       "value": [
+        {
+         "property": "opacity",
+         "from": 0.15,
+         "to": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "Sequential",
+     "sequencer": "anim_car2SocBarPulseV7",
+     "commands": [
+      {
+       "type": "AnimateItem",
+       "componentId": "car2SocBarPulseV7",
+       "duration": 600,
+       "repeatCount": 10000,
+       "repeatMode": "reverse",
+       "easing": "linear",
+       "value": [
+        {
+         "property": "opacity",
+         "from": 0.15,
+         "to": 1
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }

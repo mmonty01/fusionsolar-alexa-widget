@@ -1,0 +1,774 @@
+{
+  "type": "APL",
+  "version": "2024.3",
+  "theme": "dark",
+  "extensions": [
+    {
+      "name": "DataStore",
+      "uri": "alexaext:datastore:10"
+    }
+  ],
+  "settings": {
+    "DataStore": {
+      "dataBindings": [
+        {
+          "namespace": "Markus",
+          "key": "status",
+          "dataBindingName": "DS_Markus",
+          "dataType": "OBJECT"
+        }
+      ]
+    }
+  },
+  "mainTemplate": {
+    "parameters": [
+      "payload"
+    ],
+    "items": [
+      {
+        "type": "Container",
+        "width": "100%",
+        "height": "100%",
+        "direction": "column",
+        "backgroundColor": "#070B10",
+        "paddingLeft": "10dp",
+        "paddingRight": "10dp",
+        "paddingTop": "7dp",
+        "paddingBottom": "7dp",
+        "spacing": "8dp",
+        "items": [
+          {
+            "type": "Container",
+            "direction": "row",
+            "justifyContent": "spaceBetween",
+            "alignItems": "start",
+            "spacing": "8dp",
+            "items": [
+              {
+                "type": "Container",
+                "direction": "column",
+                "spacing": "3dp",
+                "items": [
+                  {
+                    "type": "Text",
+                    "text": "M A R K U S",
+                    "fontSize": "24dp",
+                    "color": "#FFFFFF",
+                    "fontWeight": "bold",
+                    "textAlign": "left",
+                    "maxLines": 1,
+                    "shrink": 0
+                  },
+                  {
+                    "type": "Frame",
+                    "width": "64dp",
+                    "height": "4dp",
+                    "backgroundColor": "#22D3EE"
+                  },
+                  {
+                    "type": "Text",
+                    "text": "${DS_Markus && DS_Markus.datumText ? DS_Markus.datumText : (payload.markus ? payload.markus.datumText : '')}",
+                    "fontSize": "13dp",
+                    "color": "#9AA3B2",
+                    "fontWeight": "normal",
+                    "textAlign": "left",
+                    "maxLines": 1,
+                    "shrink": 0
+                  }
+                ]
+              },
+              {
+                "type": "Container",
+                "direction": "column",
+                "spacing": "3dp",
+                "items": [
+                  {
+                    "type": "Text",
+                    "text": "${DS_Markus && DS_Markus.updatedAt ? DS_Markus.updatedAt : (payload.markus ? payload.markus.updatedAt : '')}",
+                    "fontSize": "19dp",
+                    "color": "#FFFFFF",
+                    "fontWeight": "bold",
+                    "textAlign": "right",
+                    "maxLines": 1,
+                    "shrink": 0
+                  },
+                  {
+                    "type": "Text",
+                    "text": "Combo V1",
+                    "fontSize": "13dp",
+                    "color": "#22D3EE",
+                    "fontWeight": "bold",
+                    "textAlign": "right",
+                    "maxLines": 1,
+                    "shrink": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Container",
+            "direction": "row",
+            "justifyContent": "spaceBetween",
+            "alignItems": "start",
+            "spacing": "8dp",
+            "items": [
+              {
+                "type": "Frame",
+                "backgroundColor": "#1E1033",
+                "borderColor": "#6D28D9",
+                "borderWidth": "1dp",
+                "borderRadius": "12dp",
+                "paddingLeft": "14dp",
+                "paddingRight": "14dp",
+                "paddingTop": "9dp",
+                "paddingBottom": "9dp",
+                "item": {
+                  "type": "Container",
+                  "direction": "column",
+                  "spacing": "3dp",
+                  "items": [
+                    {
+                      "type": "Text",
+                      "text": "SCHULFERIEN AARGAU",
+                      "fontSize": "12dp",
+                      "color": "#C4B5FD",
+                      "fontWeight": "bold",
+                      "textAlign": "left",
+                      "maxLines": 1,
+                      "shrink": 0
+                    },
+                    {
+                      "type": "Text",
+                      "text": "${DS_Markus && DS_Markus.ferienName ? DS_Markus.ferienName : (payload.markus ? payload.markus.ferienName : '')}",
+                      "fontSize": "18dp",
+                      "color": "#FFFFFF",
+                      "fontWeight": "bold",
+                      "textAlign": "left",
+                      "maxLines": 1,
+                      "shrink": 0
+                    },
+                    {
+                      "type": "Text",
+                      "text": "${DS_Markus && DS_Markus.ferienDetail ? DS_Markus.ferienDetail : (payload.markus ? payload.markus.ferienDetail : '')}",
+                      "fontSize": "13.5dp",
+                      "color": "#2EE66B",
+                      "fontWeight": "bold",
+                      "textAlign": "left",
+                      "maxLines": 1,
+                      "shrink": 0
+                    }
+                  ]
+                },
+                "grow": 1
+              },
+              {
+                "type": "Frame",
+                "backgroundColor": "#101820",
+                "borderColor": "#1E3A4C",
+                "borderWidth": "1dp",
+                "borderRadius": "12dp",
+                "paddingLeft": "14dp",
+                "paddingRight": "14dp",
+                "paddingTop": "9dp",
+                "paddingBottom": "9dp",
+                "item": {
+                  "type": "Container",
+                  "direction": "column",
+                  "spacing": "3dp",
+                  "items": [
+                    {
+                      "type": "Text",
+                      "text": "PHASE 2",
+                      "fontSize": "12dp",
+                      "color": "#9AA3B2",
+                      "fontWeight": "bold",
+                      "textAlign": "left",
+                      "maxLines": 1,
+                      "shrink": 0
+                    },
+                    {
+                      "type": "Text",
+                      "text": "Kalender · Heizöl",
+                      "fontSize": "14.5dp",
+                      "color": "#D7DCE5",
+                      "fontWeight": "bold",
+                      "textAlign": "left",
+                      "maxLines": 1,
+                      "shrink": 0
+                    },
+                    {
+                      "type": "Text",
+                      "text": "Verkehr · ÖV Störungen",
+                      "fontSize": "11.5dp",
+                      "color": "#9AA3B2",
+                      "fontWeight": "normal",
+                      "textAlign": "left",
+                      "maxLines": 1,
+                      "shrink": 0
+                    }
+                  ]
+                },
+                "grow": 1
+              }
+            ],
+            "grow": 1
+          },
+          {
+            "type": "Container",
+            "direction": "row",
+            "justifyContent": "spaceBetween",
+            "alignItems": "start",
+            "spacing": "8dp",
+            "items": [
+              {
+                "type": "Text",
+                "text": "FINANCIALS",
+                "fontSize": "16dp",
+                "color": "#22D3EE",
+                "fontWeight": "bold",
+                "textAlign": "left",
+                "maxLines": 1,
+                "shrink": 0
+              },
+              {
+                "type": "Text",
+                "text": "30 Tage",
+                "fontSize": "12dp",
+                "color": "#9AA3B2",
+                "fontWeight": "normal",
+                "textAlign": "right",
+                "maxLines": 1,
+                "shrink": 0
+              }
+            ]
+          },
+          {
+            "type": "Frame",
+            "backgroundColor": "#101820",
+            "borderColor": "#1E3A4C",
+            "borderWidth": "1dp",
+            "borderRadius": "12dp",
+            "paddingLeft": "14dp",
+            "paddingRight": "14dp",
+            "paddingTop": "9dp",
+            "paddingBottom": "9dp",
+            "item": {
+              "type": "Container",
+              "direction": "column",
+              "spacing": "3dp",
+              "items": [
+                {
+                  "type": "Container",
+                  "direction": "row",
+                  "justifyContent": "spaceBetween",
+                  "alignItems": "start",
+                  "spacing": "8dp",
+                  "items": [
+                    {
+                      "type": "Text",
+                      "text": "Accenture (ACN)",
+                      "fontSize": "12dp",
+                      "color": "#D7DCE5",
+                      "fontWeight": "bold",
+                      "textAlign": "left",
+                      "maxLines": 1,
+                      "shrink": 0
+                    },
+                    {
+                      "type": "Text",
+                      "text": "${DS_Markus && DS_Markus.acnPct ? DS_Markus.acnPct : (payload.markus ? payload.markus.acnPct : '')}",
+                      "fontSize": "13.5dp",
+                      "color": "${DS_Markus && DS_Markus.acnPctColor ? DS_Markus.acnPctColor : (payload.markus ? payload.markus.acnPctColor : '')}",
+                      "fontWeight": "bold",
+                      "textAlign": "right",
+                      "maxLines": 1,
+                      "shrink": 0
+                    }
+                  ]
+                },
+                {
+                  "type": "Container",
+                  "direction": "row",
+                  "justifyContent": "spaceBetween",
+                  "alignItems": "start",
+                  "spacing": "8dp",
+                  "items": [
+                    {
+                      "type": "Text",
+                      "text": "${DS_Markus && DS_Markus.acnPreis ? DS_Markus.acnPreis : (payload.markus ? payload.markus.acnPreis : '')}",
+                      "fontSize": "20dp",
+                      "color": "#FFFFFF",
+                      "fontWeight": "bold",
+                      "textAlign": "left",
+                      "maxLines": 1,
+                      "shrink": 0
+                    }
+                  ]
+                },
+                {
+                  "type": "Text",
+                  "text": "${DS_Markus && DS_Markus.acnAxisRange ? DS_Markus.acnAxisRange : (payload.markus ? payload.markus.acnAxisRange : '')}",
+                  "fontSize": "9.5dp",
+                  "color": "#9AA3B2",
+                  "fontWeight": "normal",
+                  "textAlign": "left",
+                  "maxLines": 1,
+                  "shrink": 0
+                },
+                {
+                  "type": "Image",
+                  "width": "100%",
+                  "height": "26dp",
+                  "scale": "best-fit",
+                  "align": "center",
+                  "source": "${DS_Markus && DS_Markus.acnSparkImg ? DS_Markus.acnSparkImg : (payload.markus ? payload.markus.acnSparkImg : '')}"
+                },
+                {
+                  "type": "Container",
+                  "direction": "row",
+                  "justifyContent": "spaceBetween",
+                  "items": [
+                    {
+                      "type": "Text",
+                      "text": "${DS_Markus && DS_Markus.acnAxisStart ? DS_Markus.acnAxisStart : (payload.markus ? payload.markus.acnAxisStart : '')}",
+                      "fontSize": "9.5dp",
+                      "color": "#9AA3B2",
+                      "fontWeight": "normal",
+                      "textAlign": "left",
+                      "maxLines": 1,
+                      "shrink": 0
+                    },
+                    {
+                      "type": "Text",
+                      "text": "${DS_Markus && DS_Markus.acnAxisEnd ? DS_Markus.acnAxisEnd : (payload.markus ? payload.markus.acnAxisEnd : '')}",
+                      "fontSize": "9.5dp",
+                      "color": "#D7DCE5",
+                      "fontWeight": "normal",
+                      "textAlign": "right",
+                      "maxLines": 1,
+                      "shrink": 0
+                    }
+                  ]
+                }
+              ]
+            },
+            "grow": 1
+          },
+          {
+            "type": "Container",
+            "direction": "row",
+            "justifyContent": "spaceBetween",
+            "alignItems": "start",
+            "spacing": "8dp",
+            "items": [
+              {
+                "type": "Frame",
+                "backgroundColor": "#101820",
+                "borderColor": "#1E3A4C",
+                "borderWidth": "1dp",
+                "borderRadius": "12dp",
+                "paddingLeft": "14dp",
+                "paddingRight": "14dp",
+                "paddingTop": "9dp",
+                "paddingBottom": "9dp",
+                "item": {
+                  "type": "Container",
+                  "direction": "column",
+                  "spacing": "3dp",
+                  "items": [
+                    {
+                      "type": "Container",
+                      "direction": "row",
+                      "justifyContent": "spaceBetween",
+                      "alignItems": "start",
+                      "spacing": "8dp",
+                      "items": [
+                        {
+                          "type": "Text",
+                          "text": "1 CHF = EUR",
+                          "fontSize": "12dp",
+                          "color": "#D7DCE5",
+                          "fontWeight": "bold",
+                          "textAlign": "left",
+                          "maxLines": 1,
+                          "shrink": 0
+                        },
+                        {
+                          "type": "Text",
+                          "text": "${DS_Markus && DS_Markus.eurPct ? DS_Markus.eurPct : (payload.markus ? payload.markus.eurPct : '')}",
+                          "fontSize": "13.5dp",
+                          "color": "${DS_Markus && DS_Markus.eurPctColor ? DS_Markus.eurPctColor : (payload.markus ? payload.markus.eurPctColor : '')}",
+                          "fontWeight": "bold",
+                          "textAlign": "right",
+                          "maxLines": 1,
+                          "shrink": 0
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Container",
+                      "direction": "row",
+                      "justifyContent": "spaceBetween",
+                      "alignItems": "start",
+                      "spacing": "8dp",
+                      "items": [
+                        {
+                          "type": "Text",
+                          "text": "${DS_Markus && DS_Markus.eurKurs ? DS_Markus.eurKurs : (payload.markus ? payload.markus.eurKurs : '')}",
+                          "fontSize": "20dp",
+                          "color": "#FFFFFF",
+                          "fontWeight": "bold",
+                          "textAlign": "left",
+                          "maxLines": 1,
+                          "shrink": 0
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Text",
+                      "text": "${DS_Markus && DS_Markus.eurAxisRange ? DS_Markus.eurAxisRange : (payload.markus ? payload.markus.eurAxisRange : '')}",
+                      "fontSize": "9.5dp",
+                      "color": "#9AA3B2",
+                      "fontWeight": "normal",
+                      "textAlign": "left",
+                      "maxLines": 1,
+                      "shrink": 0
+                    },
+                    {
+                      "type": "Image",
+                      "width": "100%",
+                      "height": "26dp",
+                      "scale": "best-fit",
+                      "align": "center",
+                      "source": "${DS_Markus && DS_Markus.eurSparkImg ? DS_Markus.eurSparkImg : (payload.markus ? payload.markus.eurSparkImg : '')}"
+                    },
+                    {
+                      "type": "Container",
+                      "direction": "row",
+                      "justifyContent": "spaceBetween",
+                      "items": [
+                        {
+                          "type": "Text",
+                          "text": "${DS_Markus && DS_Markus.eurAxisStart ? DS_Markus.eurAxisStart : (payload.markus ? payload.markus.eurAxisStart : '')}",
+                          "fontSize": "9.5dp",
+                          "color": "#9AA3B2",
+                          "fontWeight": "normal",
+                          "textAlign": "left",
+                          "maxLines": 1,
+                          "shrink": 0
+                        },
+                        {
+                          "type": "Text",
+                          "text": "${DS_Markus && DS_Markus.eurAxisEnd ? DS_Markus.eurAxisEnd : (payload.markus ? payload.markus.eurAxisEnd : '')}",
+                          "fontSize": "9.5dp",
+                          "color": "#D7DCE5",
+                          "fontWeight": "normal",
+                          "textAlign": "right",
+                          "maxLines": 1,
+                          "shrink": 0
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "grow": 1
+              },
+              {
+                "type": "Frame",
+                "backgroundColor": "#101820",
+                "borderColor": "#1E3A4C",
+                "borderWidth": "1dp",
+                "borderRadius": "12dp",
+                "paddingLeft": "14dp",
+                "paddingRight": "14dp",
+                "paddingTop": "9dp",
+                "paddingBottom": "9dp",
+                "item": {
+                  "type": "Container",
+                  "direction": "column",
+                  "spacing": "3dp",
+                  "items": [
+                    {
+                      "type": "Container",
+                      "direction": "row",
+                      "justifyContent": "spaceBetween",
+                      "alignItems": "start",
+                      "spacing": "8dp",
+                      "items": [
+                        {
+                          "type": "Text",
+                          "text": "1 CHF = USD",
+                          "fontSize": "12dp",
+                          "color": "#D7DCE5",
+                          "fontWeight": "bold",
+                          "textAlign": "left",
+                          "maxLines": 1,
+                          "shrink": 0
+                        },
+                        {
+                          "type": "Text",
+                          "text": "${DS_Markus && DS_Markus.usdPct ? DS_Markus.usdPct : (payload.markus ? payload.markus.usdPct : '')}",
+                          "fontSize": "13.5dp",
+                          "color": "${DS_Markus && DS_Markus.usdPctColor ? DS_Markus.usdPctColor : (payload.markus ? payload.markus.usdPctColor : '')}",
+                          "fontWeight": "bold",
+                          "textAlign": "right",
+                          "maxLines": 1,
+                          "shrink": 0
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Container",
+                      "direction": "row",
+                      "justifyContent": "spaceBetween",
+                      "alignItems": "start",
+                      "spacing": "8dp",
+                      "items": [
+                        {
+                          "type": "Text",
+                          "text": "${DS_Markus && DS_Markus.usdKurs ? DS_Markus.usdKurs : (payload.markus ? payload.markus.usdKurs : '')}",
+                          "fontSize": "20dp",
+                          "color": "#FFFFFF",
+                          "fontWeight": "bold",
+                          "textAlign": "left",
+                          "maxLines": 1,
+                          "shrink": 0
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Text",
+                      "text": "${DS_Markus && DS_Markus.usdAxisRange ? DS_Markus.usdAxisRange : (payload.markus ? payload.markus.usdAxisRange : '')}",
+                      "fontSize": "9.5dp",
+                      "color": "#9AA3B2",
+                      "fontWeight": "normal",
+                      "textAlign": "left",
+                      "maxLines": 1,
+                      "shrink": 0
+                    },
+                    {
+                      "type": "Image",
+                      "width": "100%",
+                      "height": "26dp",
+                      "scale": "best-fit",
+                      "align": "center",
+                      "source": "${DS_Markus && DS_Markus.usdSparkImg ? DS_Markus.usdSparkImg : (payload.markus ? payload.markus.usdSparkImg : '')}"
+                    },
+                    {
+                      "type": "Container",
+                      "direction": "row",
+                      "justifyContent": "spaceBetween",
+                      "items": [
+                        {
+                          "type": "Text",
+                          "text": "${DS_Markus && DS_Markus.usdAxisStart ? DS_Markus.usdAxisStart : (payload.markus ? payload.markus.usdAxisStart : '')}",
+                          "fontSize": "9.5dp",
+                          "color": "#9AA3B2",
+                          "fontWeight": "normal",
+                          "textAlign": "left",
+                          "maxLines": 1,
+                          "shrink": 0
+                        },
+                        {
+                          "type": "Text",
+                          "text": "${DS_Markus && DS_Markus.usdAxisEnd ? DS_Markus.usdAxisEnd : (payload.markus ? payload.markus.usdAxisEnd : '')}",
+                          "fontSize": "9.5dp",
+                          "color": "#D7DCE5",
+                          "fontWeight": "normal",
+                          "textAlign": "right",
+                          "maxLines": 1,
+                          "shrink": 0
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "grow": 1
+              }
+            ],
+            "grow": 1
+          },
+          {
+            "type": "Frame",
+            "backgroundColor": "#0A1622",
+            "borderColor": "#155E75",
+            "borderWidth": "1dp",
+            "borderRadius": "12dp",
+            "paddingLeft": "14dp",
+            "paddingRight": "14dp",
+            "paddingTop": "9dp",
+            "paddingBottom": "9dp",
+            "item": {
+              "type": "Container",
+              "direction": "column",
+              "spacing": "3dp",
+              "items": [
+                {
+                  "type": "Container",
+                  "direction": "row",
+                  "justifyContent": "spaceBetween",
+                  "alignItems": "start",
+                  "spacing": "8dp",
+                  "items": [
+                    {
+                      "type": "Container",
+                      "direction": "column",
+                      "spacing": "3dp",
+                      "items": [
+                        {
+                          "type": "Text",
+                          "text": "${DS_Markus && DS_Markus.trip1.label ? DS_Markus.trip1.label : (payload.markus ? payload.markus.trip1.label : '')}",
+                          "fontSize": "12dp",
+                          "color": "#22D3EE",
+                          "fontWeight": "bold",
+                          "textAlign": "left",
+                          "maxLines": 1,
+                          "shrink": 0
+                        },
+                        {
+                          "type": "Text",
+                          "text": "${DS_Markus && DS_Markus.trip1.titel ? DS_Markus.trip1.titel : (payload.markus ? payload.markus.trip1.titel : '')}",
+                          "fontSize": "16.5dp",
+                          "color": "#FFFFFF",
+                          "fontWeight": "bold",
+                          "textAlign": "left",
+                          "maxLines": 1,
+                          "shrink": 0
+                        },
+                        {
+                          "type": "Text",
+                          "text": "${DS_Markus && DS_Markus.trip1.detail ? DS_Markus.trip1.detail : (payload.markus ? payload.markus.trip1.detail : '')}",
+                          "fontSize": "12dp",
+                          "color": "#9AA3B2",
+                          "fontWeight": "normal",
+                          "textAlign": "left",
+                          "maxLines": 1,
+                          "shrink": 0
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Frame",
+                      "backgroundColor": "#0E7490",
+                      "borderRadius": "10dp",
+                      "paddingLeft": "11dp",
+                      "paddingRight": "11dp",
+                      "paddingTop": "6dp",
+                      "paddingBottom": "6dp",
+                      "item": {
+                        "type": "Text",
+                        "text": "${DS_Markus && DS_Markus.trip1.countdown ? DS_Markus.trip1.countdown : (payload.markus ? payload.markus.trip1.countdown : '')}",
+                        "fontSize": "14dp",
+                        "color": "#FFFFFF",
+                        "fontWeight": "bold",
+                        "textAlign": "center",
+                        "maxLines": 1,
+                        "shrink": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "grow": 1
+          },
+          {
+            "type": "Frame",
+            "backgroundColor": "#0A1622",
+            "borderColor": "#155E75",
+            "borderWidth": "1dp",
+            "borderRadius": "12dp",
+            "paddingLeft": "14dp",
+            "paddingRight": "14dp",
+            "paddingTop": "9dp",
+            "paddingBottom": "9dp",
+            "item": {
+              "type": "Container",
+              "direction": "column",
+              "spacing": "3dp",
+              "items": [
+                {
+                  "type": "Container",
+                  "direction": "row",
+                  "justifyContent": "spaceBetween",
+                  "alignItems": "start",
+                  "spacing": "8dp",
+                  "items": [
+                    {
+                      "type": "Container",
+                      "direction": "column",
+                      "spacing": "3dp",
+                      "items": [
+                        {
+                          "type": "Text",
+                          "text": "${DS_Markus && DS_Markus.trip2.label ? DS_Markus.trip2.label : (payload.markus ? payload.markus.trip2.label : '')}",
+                          "fontSize": "12dp",
+                          "color": "#22D3EE",
+                          "fontWeight": "bold",
+                          "textAlign": "left",
+                          "maxLines": 1,
+                          "shrink": 0
+                        },
+                        {
+                          "type": "Text",
+                          "text": "${DS_Markus && DS_Markus.trip2.titel ? DS_Markus.trip2.titel : (payload.markus ? payload.markus.trip2.titel : '')}",
+                          "fontSize": "16.5dp",
+                          "color": "#FFFFFF",
+                          "fontWeight": "bold",
+                          "textAlign": "left",
+                          "maxLines": 1,
+                          "shrink": 0
+                        },
+                        {
+                          "type": "Text",
+                          "text": "${DS_Markus && DS_Markus.trip2.detail ? DS_Markus.trip2.detail : (payload.markus ? payload.markus.trip2.detail : '')}",
+                          "fontSize": "12dp",
+                          "color": "#9AA3B2",
+                          "fontWeight": "normal",
+                          "textAlign": "left",
+                          "maxLines": 1,
+                          "shrink": 0
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Frame",
+                      "backgroundColor": "#0E7490",
+                      "borderRadius": "10dp",
+                      "paddingLeft": "11dp",
+                      "paddingRight": "11dp",
+                      "paddingTop": "6dp",
+                      "paddingBottom": "6dp",
+                      "item": {
+                        "type": "Text",
+                        "text": "${DS_Markus && DS_Markus.trip2.countdown ? DS_Markus.trip2.countdown : (payload.markus ? payload.markus.trip2.countdown : '')}",
+                        "fontSize": "14dp",
+                        "color": "#FFFFFF",
+                        "fontWeight": "bold",
+                        "textAlign": "center",
+                        "maxLines": 1,
+                        "shrink": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "grow": 1
+          },
+          {
+            "type": "Text",
+            "text": "V1 · Kurse Frankfurter/ECB · ACN Yahoo (inoffiziell)",
+            "fontSize": "9.5dp",
+            "color": "#64748B",
+            "fontWeight": "normal",
+            "textAlign": "center",
+            "maxLines": 1,
+            "shrink": 0
+          }
+        ]
+      }
+    ]
+  }
+}

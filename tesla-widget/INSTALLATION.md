@@ -1,3 +1,23 @@
+## Anim-Fix v7 26.12. 11:46 – Blitz/Balken statisch auf Echo 15
+Live v6: Blitz da, aber keine Animation (Blitz + Ladebalken statisch).
+AnimateItem ist fuer Widgets dokumentiert unterstuetzt, lief aber
+nicht. Zwei Mechanismen parallel (Doppel-Redundanz):
+(1) AnimateItem korrekt: in Sequential-Wrapper mit Sequencer
+(Amazon-Tipp), zusaetzlich Dokument-onMount Parallel fuer alle 4
+Animationen, repeatCount 10000 statt 1000000, from 0.15, 600ms.
+(2) handleTick-Fallback: Root bind blinkPhase, Tick alle 600ms
+SetValue toggelt 1/0, Blitz/Balken-Overlay opacity gebunden
+(1 / 0.25). Tick-Commands laufen in fast mode, unabhaengig von
+AnimateItem. Sichtbar nur beim Laden (Source/BG transparent sonst).
+Stempel v7, IDs SymbolV7, Cache bolt v7/plug v9/transparent v3.
+Tests 14/14 inkl. Tick-Toggle + Sequential-Struktur.
+Vorschau preview-tesla-anim-v7.png (beide Phasen).
+Install 3 Schritte, kein NAS: 1) Lambda-Zip Deploy (Code
+unveraendert). 2) Dokument ersetzen -> Build. 3) Datasource
+ersetzen -> Send Show 15 UND 10. Foto/Video: v7 + Blitz und
+Balken blinken beim Laden. Ehrlich: live noch zu beweisen,
+welcher Mechanismus auf dem Geraet greift.
+
 ## Plug-Fix v6 26.12. 11:33 – graue Boxen im Simulator
 Simulator v5: graue Box um Plug (Model Y 86 % «Angesteckt») und
 leere graue Box bei Model X 28 % «Nicht angesteckt». Zwei Ursachen:
@@ -157,22 +177,7 @@ nur die Weitergabe ans Tesla-Banner fehlt.
    (Datasource nur für die Vorschau, nicht nötig live.)
 3. **Solar-Lambda (AWS):** `solar-lambda.zip` in der Solar-Funktion
    hochladen → Deploy. Dann Konfiguration → Umgebungsvariablen:
-   - `TESLA_LAMBDA_URL` = https://YOUR-LAMBDA-URL.lambda-url.eu-west-1.on.aws/
-   - `TESLA_PUSH_SECRET` = exakt derselbe Wert wie `PUSH_SECRET`
-     in der Tesla-Lambda (selber eintragen, nie in den Chat).
-4. **Optional Solar-Widget:** Dokument durch
-   `solar-widget-document.json` ersetzen (neue Zeile
-   «Eigenverbrauch heute»), Build, Send to Device.
-5. **NAS km-Fix (Synology, Projekt `teslamate2`):**
-   `nas/push.py` nach `docker/teslamate/widget-push/push.py`
-   kopieren (ersetzen). Prüfen, ob `DATABASE_PASS` in der
-   docker-compose.yml noch ein Platzhalter ist – falls ja, durch
-   dasselbe Passwort wie beim `teslamate`-Service ersetzen
-   (nicht in den Chat). Projekt neu erstellen, **Volumes behalten**.
-   Log `widget-push`: `push ok` muss erscheinen; `km-DB fehler`
-   = DB-Zugang prüfen, km kommen solange aus dem Fallback.
-   **Fix 25.12. 12:16 live:** Log zeigte `push ok 200`, aber
-   `km-DB fehler: No module named 'psycopg2'` – das Container-Image
+   - `TESLA_LAMBDA_URL` = https://YOUR-LAMBDA-URL'psycopg2'` – das Container-Image
    hat kein psycopg2. `push.py` enthält jetzt einen eigenen
    PostgreSQL-Client nur mit Python-Stdlib (SCRAM-SHA-256/MD5/
    Cleartext, gegen Mock-Server getestet, `nas/test_pg_client.py`).
