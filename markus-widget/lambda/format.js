@@ -1,6 +1,5 @@
 'use strict';
 const config = require('./config');
-const { sparkPngDataUri } = require('./sparkpng');
 
 const WMO = {0:'Sonne',1:'meist sonnig',2:'wolkig',3:'bewölkt',45:'Nebel',48:'Nebel',
   51:'Nieselregen',53:'Nieselregen',55:'Nieselregen',61:'Regen',63:'Regen',65:'Regen',
@@ -46,12 +45,25 @@ function sparkPath(values) {
   return d;
 }
 function sparkFill(values) { return sparkPath(values) + ' L300 28 L0 28 Z'; }
+
+/** Sparkline-PNG per HTTPS (Tesla-Lambda-Endpunkt ?spark=...&v=Werte):
+ *  APL Image rendert data:-URIs nicht (Simulator 26.12.2026: Datasource
+ *  hatte acn/eur/usdSparkImg, Kurven leer). Werte in der URL = Cache-Bust
+ *  und exakt die gepushten Daten, kein Fetch im Bild-Request. */
+const SPARK_BASE = process.env.SPARK_IMG_BASE ||
+  'https://TESLA-LAMBDA-URL-PLATZHALTER';
+function sparkImgUrl(prefix, values, color) {
+  const v = (values || []).filter(x => typeof x === 'number' && isFinite(x))
+    .slice(0, 60).map(x => Math.round(x * 10000) / 10000).join(',');
+  const c = String(color || '#9AA3B2').replace('#', '');
+  return `${SPARK_BASE}/?spark=${prefix}&c=${c}&v=${v}`;
+}
 function sparkFields(prefix, values, dates, fmt, color) {
   const v = (values || []).filter(x => typeof x === 'number' && isFinite(x));
   const d0 = dates && dates[0] ? kurzDatum(dates[0]) + ' ' : '';
   const d1 = dates && dates[dates.length-1] ? kurzDatum(dates[dates.length-1]) + ' ' : 'heute ';
   return { [`${prefix}SparkPath`]: sparkPath(values), [`${prefix}SparkFill`]: sparkFill(values),
-    [`${prefix}SparkImg`]: sparkPngDataUri(values, color),
+    [`${prefix}SparkImg`]: sparkImgUrl(prefix, values, color),
     [`${prefix}AxisStart`]: v.length ? d0 + fmt(v[0]) : '–',
     [`${prefix}AxisEnd`]: v.length ? d1 + fmt(v[v.length-1]) : '–',
     [`${prefix}AxisRange`]: v.length ? `Tief ${fmt(Math.min(...v))} · Hoch ${fmt(Math.max(...v))}` : 'Tief – · Hoch –' };
@@ -116,4 +128,4 @@ function toDisplay(raw = {}, now = new Date()) {
     footer: 'V1 · Trips offline, kein Sync · Kurse Frankfurter/ECB · ACN Yahoo (inoffiziell)',
   };
 }
-module.exports = { toDisplay, ferienText, tripText, naechsteTrips, dayDiff, sparkPath, sparkFill, sparkPoints, WMO };
+module.exports = { toDisplay, sparkImgUrl, ferienText, tripText, naechsteTrips, dayDiff, sparkPath, sparkFill, sparkPoints, WMO };

@@ -1,3 +1,10 @@
+## Spark-Endpunkt 26.12.2026 – Markus-Kurven per HTTPS
+GET ?spark=acn|eur|usd&c=RRGGBB&v=Werte liefert Sparkline-PNG
+(600x56, lambda/sparkpng.js, ohne Auth wie ?img=, Werte in URL =
+Cache-Bust). Grund: APL Image rendert data:-URIs nicht
+(Markus-Simulator: SparkImg in Datasource, Kurven leer).
+Nur Lambda-Zip Deploy noetig, Tesla-Dokument unveraendert v7.
+
 ## Anim-Fix v7 26.12. 11:46 – Blitz/Balken statisch auf Echo 15
 Live v6: Blitz da, aber keine Animation (Blitz + Ladebalken statisch).
 AnimateItem ist fuer Widgets dokumentiert unterstuetzt, lief aber
@@ -177,7 +184,22 @@ nur die Weitergabe ans Tesla-Banner fehlt.
    (Datasource nur für die Vorschau, nicht nötig live.)
 3. **Solar-Lambda (AWS):** `solar-lambda.zip` in der Solar-Funktion
    hochladen → Deploy. Dann Konfiguration → Umgebungsvariablen:
-   - `TESLA_LAMBDA_URL` = https://YOUR-LAMBDA-URL'psycopg2'` – das Container-Image
+   - `TESLA_LAMBDA_URL` = https://TESLA-LAMBDA-URL-PLATZHALTER/
+   - `TESLA_PUSH_SECRET` = exakt derselbe Wert wie `PUSH_SECRET`
+     in der Tesla-Lambda (selber eintragen, nie in den Chat).
+4. **Optional Solar-Widget:** Dokument durch
+   `solar-widget-document.json` ersetzen (neue Zeile
+   «Eigenverbrauch heute»), Build, Send to Device.
+5. **NAS km-Fix (Synology, Projekt `teslamate2`):**
+   `nas/push.py` nach `docker/teslamate/widget-push/push.py`
+   kopieren (ersetzen). Prüfen, ob `DATABASE_PASS` in der
+   docker-compose.yml noch ein Platzhalter ist – falls ja, durch
+   dasselbe Passwort wie beim `teslamate`-Service ersetzen
+   (nicht in den Chat). Projekt neu erstellen, **Volumes behalten**.
+   Log `widget-push`: `push ok` muss erscheinen; `km-DB fehler`
+   = DB-Zugang prüfen, km kommen solange aus dem Fallback.
+   **Fix 25.12. 12:16 live:** Log zeigte `push ok 200`, aber
+   `km-DB fehler: No module named 'psycopg2'` – das Container-Image
    hat kein psycopg2. `push.py` enthält jetzt einen eigenen
    PostgreSQL-Client nur mit Python-Stdlib (SCRAM-SHA-256/MD5/
    Cleartext, gegen Mock-Server getestet, `nas/test_pg_client.py`).

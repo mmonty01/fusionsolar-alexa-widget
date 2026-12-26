@@ -57,22 +57,15 @@ assert.strictEqual(dAxis.acnAxisRange,'Tief $214 · Hoch $257');
 assert.strictEqual(dAxis.eurAxisStart,'25.11. 1.101'); assert.strictEqual(dAxis.eurAxisRange,'Tief 1.072 · Hoch 1.101');
 assert.strictEqual(dAxis.usdAxisEnd,'24.12. 1.156');
 
-// PNG-Sparkline statt AVG: valide PNG-Data-URI, dekodierbar, Farbe drin
-const zlib=require('zlib');
+// Sparkline-PNG per HTTPS statt data:-URI (APL Image rendert data: nicht,
+// Simulator-Befund 26.12.2026: SparkImg in Datasource, Kurven leer)
 for (const pre of ['acn','eur','usd']) {
   const uri=dSpark[`${pre}SparkImg`];
-  assert(uri.startsWith('data:image/png;base64,'), `${pre}SparkImg uri`);
-  const buf=Buffer.from(uri.split(',')[1],'base64');
-  assert.strictEqual(buf.subarray(1,4).toString(),'PNG');
-  assert.strictEqual(buf.readUInt32BE(16),600); assert.strictEqual(buf.readUInt32BE(20),56);
-  let off=8; const idat=[];
-  while(off<buf.length){const len=buf.readUInt32BE(off),type=buf.subarray(off+4,off+8).toString();
-    if(type==='IDAT')idat.push(buf.subarray(off+8,off+8+len)); off+=12+len; if(type==='IEND')break;}
-  const rawPx=zlib.inflateSync(Buffer.concat(idat));
-  assert.strictEqual(rawPx.length,56*(1+600*4));
-  assert.ok(rawPx.some(b=>b>0),'pixels present');
-  assert.ok(uri.length<20000,'datastore size ok: '+uri.length);
+  assert(uri.startsWith('https://'), `${pre}SparkImg https: `+uri);
+  assert(uri.includes(`?spark=${pre}&c=`), `${pre}SparkImg query`);
+  assert(!uri.includes('data:'), 'keine data-URI');
 }
+assert(dSpark.acnSparkImg.includes('&v=240,235,225'), 'Werte in URL: '+dSpark.acnSparkImg);
 const leerImg=toDisplay({}, new Date('2026-12-25T11:15:00Z'));
-assert(leerImg.acnSparkImg.startsWith('data:image/png;base64,'),'fallback flat png');
-console.log('PNG-Sparkline Tests grün');
+assert(leerImg.acnSparkImg.startsWith('https://'),'fallback https flat');
+console.log('HTTPS-Sparkline Tests grün');

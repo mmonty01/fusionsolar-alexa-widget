@@ -15,7 +15,7 @@ for (const field of ['datumText','updatedAt','ferienName','ferienDetail','acnPre
 const binding = doc.settings.DataStore.dataBindings[0];
 assert.strictEqual(binding.namespace, 'Markus');
 assert.strictEqual(binding.key, 'status');
-// Sparkline-Kurven: PNG-Data-URI aus Lambda statt AVG (AVG live leer 26.12.)
+// Sparkline-Kurven: HTTPS-PNG (Tesla-Lambda ?spark=) statt AVG/data:-URI
 assert(!/Bar\d/.test(raw), 'bar bindings remain');
 assert(!raw.includes('VectorGraphic'), 'AVG remains');
 assert(!doc.graphics, 'AVG graphics remain');
@@ -26,3 +26,14 @@ console.log('widget-document.test.js: alle Tests grün');
 for (const pre of ['acn','eur','usd']) for (const f of ['AxisStart','AxisEnd','AxisRange'])
   assert(raw.includes(`DS_Markus.${pre}${f}`), `missing ${pre}${f}`);
 // Gridlines/Baseline sind im PNG (sparkpng.js), Achsen-Labels bleiben Text
+
+// Kein data:-URI im Dokument, Version-Stempel V1.1
+assert(!raw.includes('data:image'), 'data-URI im Dokument');
+assert(raw.includes('Combo V1.1'), 'Version-Stempel fehlt');
+// Datasource-Sample: SparkImg muss HTTPS sein (Simulator rendert sonst leer)
+const ds = JSON.parse(fs.readFileSync(path.join(base,'widget/widget-datasource.json'),'utf8')).markus;
+for (const pre of ['acn','eur','usd']) {
+  assert(ds[`${pre}SparkImg`].startsWith('https://'), `Datasource ${pre}SparkImg https`);
+  assert(ds[`${pre}SparkImg`].includes(`?spark=${pre}&`), `Datasource ${pre} query`);
+}
+console.log('Datasource HTTPS-Tests grün');

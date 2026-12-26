@@ -9,6 +9,7 @@
 const crypto = require('crypto');
 const { toDisplay } = require('./format');
 const IMAGES = require('./images');
+const { sparkPngBuffer } = require('./sparkpng');
 
 const ALLOWED = ['display_name','model','state','battery_level','usable_battery_level',
   'rated_battery_range_km','charging_state','charger_power','plugged_in','odometer',
@@ -62,6 +63,17 @@ function mergedPayload(base) {
 exports.handler = async (event) => {
   const method = event.requestContext?.http?.method || event.httpMethod || 'POST';
   const img = event.queryStringParameters?.img;
+  // Markus-Widget Sparkline-PNG: ?spark=acn&c=FF5C6C&v=240,235,226
+  // (APL Image rendert keine data:-URIs, HTTPS wie Tesla-Icons.)
+  if (method === 'GET' && event.queryStringParameters?.spark) {
+    const q = event.queryStringParameters;
+    const vals = String(q.v || '').split(',').map(Number)
+      .filter(x => isFinite(x)).slice(0, 60);
+    const color = /^[0-9a-f]{6}$/i.test(q.c || '') ? '#' + q.c : '#9AA3B2';
+    return { statusCode: 200, isBase64Encoded: true,
+      headers: { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=86400' },
+      body: sparkPngBuffer(vals, color).toString('base64') };
+  }
   if (method === 'GET' && IMAGES[img]) {
     return { statusCode: 200, isBase64Encoded: true,
       headers: { 'Content-Type': (img === 'plug-green' || img === 'bolt-yellow' || img === 'transparent') ? 'image/png' : 'image/jpeg', 'Cache-Control': 'public, max-age=86400' },
