@@ -3,7 +3,7 @@ Foto Model Y: «Heute 42 km · Woche 234 km · Monat 266 km · Ø1…»,
 Total überlappt. Fix bereit, Installation Backlog (Markus: «ev in
 backlog auf git»): Stats-Zeile gekürzt «Heute 42 · Woche 234 ·
 Monat 266 km · Ø16.8» (km nur einmal), Schrift 11→10 dp, Total
-klein rechts als «Σ 54'321 km». Vorschau
+klein rechts als «Σ 66'420 km». Vorschau
 `preview-tesla-stats-fix.png`, Tests 8/8 grün.
 Install wenn gewünscht: 1) `tesla-widget-lambda.zip` in Lambda
 `tesla-widget` (eu-west-1) hochladen → Deploy. 2)
@@ -179,3 +179,28 @@ Fix: Plug eng zugeschnitten, 22×26dp wie Blitz, Opacity 1, Cache-Bust
 Vorschau `preview-tesla-plug-fix.png` (angesteckt/lädt/nicht angesteckt).
 Installation: Lambda-Zip deployen, Widget-Dokument ersetzen, Build,
 Send to Device, Foto prüfen. Nicht deployt.
+
+## Plug-Fix v2 26.12.2026 (Echo Show 10 08:56, Plug weiter unsichtbar)
+Befund: Plug-Fix v1 (Lambda + Dokument) installiert, Model Y 80%
+«Angesteckt», kein Plug; Blitz beim Laden rendert. Endpunkt live
+geprüft: GET ?img=plug-green&v=3 = 200 image/png, Hash = Asset,
+also nicht Endpunkt/PNG korrupt. Verbleibende Unterschiede Bolt vs
+Plug: (1) Bolt-Image hat onMount/AnimateItem, Plug war statisch;
+(2) zwei separate Image-Komponenten mit when, Plug als zweite nach
+when=false-Bolt; (3) Plug-PNG 332x473, 556 Farben, 15 KB vs Bolt
+480x480, 3 Farben, 3 KB; (4) Foto war Echo Show 10 – ob das neue
+Dokument per Send to Device auch dort ankam, ist unbewiesen.
+Fix v2 (robust, Bolt-Mechanismus exakt wiederverwendet): EIN Image
+pro Auto = die Bolt-Komponente (id carXChargeSymbol, 22x26dp,
+onMount), Source per String-Ternary auf carXChargeIcon
+(bolt -> bolt-yellow&v=2, plug -> plug-green&v=4), when = Flag
+nicht leer, AnimateItem-from 0.35 nur bei bolt (Plug statisch).
+Plug-PNG neu gezeichnet: 480x480 RGBA, 2 Farben, 2.1 KB, gleiches
+Format wie Bolt. Kein Text-Glyph (⚡-Glyph rendert live nicht).
+Tests 9/9 grün inkl. APL-Ausdruck-Simulation aller Zustände
+(bolt/plug/leer x DataStore/payload), Vorschau
+preview-tesla-plug-fix-v2.png. Nicht deployt.
+Install: 1) tesla-widget-lambda.zip -> Lambda tesla-widget Deploy.
+2) widget/widget-document.json ersetzen -> Build -> Send to Device
+an BEIDE Geräte (Echo Show 15 UND Echo Show 10), Foto auf beiden
+prüfen (Plug bei angestecktem Auto). Kein NAS nötig.

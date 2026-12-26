@@ -55,22 +55,38 @@ test('ChargeIcon String-Flag fuer APL when (Boolean-Compound rendert live nicht)
 
 test('Stats-Zeile kurz: Ø voll sichtbar, kein Abschneiden (Backlog 25.12.)', () => {
   const d = toDisplay({cars:[
-    {model:'X',battery_level:80,km_today:0,km_week:0,km_month:0,consumption_kwh_100km:21.4,odometer:12345},
-    {model:'Y',battery_level:55,km_today:42,km_week:234,km_month:266,consumption_kwh_100km:16.8,odometer:54321}]});
+    {model:'X',battery_level:80,km_today:0,km_week:0,km_month:0,consumption_kwh_100km:21.4,odometer:19593},
+    {model:'Y',battery_level:55,km_today:42,km_week:234,km_month:266,consumption_kwh_100km:16.8,odometer:66420}]});
   assert.equal(d.car2Stats,'Heute 42 · Woche 234 · Monat 266 km · Ø16.8');
   assert.ok(d.car2Stats.length<=44); assert.match(d.car2Stats,/Ø16\.8$/);
-  assert.equal(d.car2TotalKmText,"Σ 54'321 km");
+  assert.equal(d.car2TotalKmText,"Σ 66'420 km");
   const doc=require('fs').readFileSync(__dirname+'/../widget/widget-document.json','utf8');
   assert.equal((doc.match(/"fontSize": "10dp"/g)||[]).length>=2,true);
 });
 
-test('Plug-Symbol plugged idle: String-Flag, v3 Cache-Bust, Bolt-Groesse', () => {
+test('Plug-Fix v2: EIN Image pro Auto (Bolt-Komponente), Source-Ternary, Plug-PNG wie Bolt', async () => {
   const d = toDisplay({cars:[{model:'X',battery_level:80,plugged_in:false},{model:'Y',battery_level:80,plugged_in:true,charging_state:'Complete'}]});
   assert.equal(d.car2ChargeIcon,'plug'); assert.equal(d.car2StateText,'Angesteckt'); assert.equal(d.car1ChargeIcon,'');
   const doc=require('fs').readFileSync(__dirname+'/../widget/widget-document.json','utf8');
-  assert.equal((doc.match(/plug-green&v=3/g)||[]).length,2);
-  assert.match(doc,/car2ChargeIcon == 'plug'/);
-  const parsed=JSON.parse(doc); const plugs=[];
-  (function walk(x){ if(Array.isArray(x)) x.forEach(walk); else if(x&&typeof x==='object'){ if(x.type==='Image'&&String(x.source).includes('plug-green')) plugs.push(x); Object.values(x).forEach(walk);} })(parsed);
-  assert.equal(plugs.length,2); plugs.forEach(p=>{assert.equal(p.width,'22dp');assert.equal(p.height,'26dp');assert.equal(p.opacity,1);});
+  const parsed=JSON.parse(doc); const icons=[];
+  (function walk(x){ if(Array.isArray(x)) x.forEach(walk); else if(x&&typeof x==='object'){ if(x.type==='Image'&&String(x.source).includes('ChargeIcon')) icons.push(x); Object.values(x).forEach(walk);} })(parsed);
+  assert.equal(icons.length,2); // kein separates Plug-Image mehr
+  icons.forEach((p,i)=>{ const car='car'+(i+1);
+    assert.equal(p.id,car+'ChargeSymbol'); assert.equal(p.width,'22dp'); assert.equal(p.height,'26dp'); assert.equal(p.opacity,1);
+    assert.match(p.source,new RegExp(car+"ChargeIcon == 'bolt'")); assert.match(p.source,new RegExp(car+"ChargeIcon == 'plug'"));
+    assert.match(p.source,/bolt-yellow&v=2/); assert.match(p.source,/plug-green&v=4/);
+    assert.match(p.when,new RegExp(car+'ChargeIcon\\) \\? true'));
+    assert.ok(Array.isArray(p.onMount)&&p.onMount[0].type==='AnimateItem'); // wie Bolt
+    assert.match(String(p.onMount[0].value[0].from),/0\.35/); // Blink nur Bolt, Plug statisch
+  });
+  assert.ok(!doc.includes('PlugSymbol')); assert.ok(!doc.includes('plug-green&v=3'));
+  // Plug-PNG exakt Bolt-Format: 480x480 RGBA, wenige Farben, klein
+  const { handler } = require('../lambda/index');
+  for (const img of ['bolt-yellow','plug-green']) {
+    const r=await handler({requestContext:{http:{method:'GET'}},queryStringParameters:{img}});
+    const b=Buffer.from(r.body,'base64');
+    assert.equal(r.headers['Content-Type'],'image/png');
+    assert.equal(b.readUInt32BE(16),480); assert.equal(b.readUInt32BE(20),480); // IHDR w/h
+    assert.ok(b.length<6000, img+' zu gross: '+b.length);
+  }
 });
