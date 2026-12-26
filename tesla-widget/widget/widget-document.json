@@ -180,7 +180,7 @@
                             "width": "22dp",
                             "height": "26dp",
                             "shrink": 0,
-                            "source": "https://YOUR-LAMBDA-URL.lambda-url.eu-west-1.on.aws/?img=bolt-yellow&v=2",
+                            "source": "https://YOUR-LAMBDA-URL/?img=bolt-yellow&v=2",
                             "scale": "best-fit",
                             "align": "center",
                             "id": "car1ChargeSymbol",
@@ -206,13 +206,15 @@
                           },
                           {
                             "type": "Image",
-                            "width": "18dp",
-                            "height": "18dp",
+                            "width": "22dp",
+                            "height": "26dp",
                             "shrink": 0,
-                            "source": "https://YOUR-LAMBDA-URL.lambda-url.eu-west-1.on.aws/?img=plug-green&v=2",
+                            "source": "https://YOUR-LAMBDA-URL/?img=plug-green&v=3",
                             "scale": "best-fit",
                             "align": "center",
-                            "when": "${DS_Tesla && DS_Tesla.car1ChargeIcon == 'plug' ? true : (payload.tesla && payload.tesla.car1ChargeIcon == 'plug' ? true : false)}"
+                            "when": "${DS_Tesla && DS_Tesla.car1ChargeIcon == 'plug' ? true : (payload.tesla && payload.tesla.car1ChargeIcon == 'plug' ? true : false)}",
+                            "opacity": 1,
+                            "id": "car1PlugSymbol"
                           },
                           {
                             "type": "Text",
@@ -257,7 +259,7 @@
                     "position": "absolute",
                     "left": 0,
                     "top": 0,
-                    "source": "https://YOUR-LAMBDA-URL.lambda-url.eu-west-1.on.aws/?img=model-x",
+                    "source": "https://YOUR-LAMBDA-URL/?img=model-x",
                     "scale": "best-fit",
                     "align": "center",
                     "borderRadius": "10dp"
@@ -638,7 +640,7 @@
                             "width": "22dp",
                             "height": "26dp",
                             "shrink": 0,
-                            "source": "https://YOUR-LAMBDA-URL.lambda-url.eu-west-1.on.aws/?img=bolt-yellow&v=2",
+                            "source": "https://YOUR-LAMBDA-URL/?img=bolt-yellow&v=2",
                             "scale": "best-fit",
                             "align": "center",
                             "id": "car2ChargeSymbol",
@@ -664,13 +666,15 @@
                           },
                           {
                             "type": "Image",
-                            "width": "18dp",
-                            "height": "18dp",
+                            "width": "22dp",
+                            "height": "26dp",
                             "shrink": 0,
-                            "source": "https://YOUR-LAMBDA-URL.lambda-url.eu-west-1.on.aws/?img=plug-green&v=2",
+                            "source": "https://YOUR-LAMBDA-URL/?img=plug-green&v=3",
                             "scale": "best-fit",
                             "align": "center",
-                            "when": "${DS_Tesla && DS_Tesla.car2ChargeIcon == 'plug' ? true : (payload.tesla && payload.tesla.car2ChargeIcon == 'plug' ? true : false)}"
+                            "when": "${DS_Tesla && DS_Tesla.car2ChargeIcon == 'plug' ? true : (payload.tesla && payload.tesla.car2ChargeIcon == 'plug' ? true : false)}",
+                            "opacity": 1,
+                            "id": "car2PlugSymbol"
                           },
                           {
                             "type": "Text",
@@ -715,7 +719,7 @@
                     "position": "absolute",
                     "left": 0,
                     "top": 0,
-                    "source": "https://YOUR-LAMBDA-URL.lambda-url.eu-west-1.on.aws/?img=model-y",
+                    "source": "https://YOUR-LAMBDA-URL/?img=model-y",
                     "scale": "best-fit",
                     "align": "center",
                     "borderRadius": "10dp"

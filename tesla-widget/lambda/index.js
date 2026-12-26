@@ -51,6 +51,7 @@ async function pushToDataStore(display) {
 // (Demo 4.2 kW) - das wird ignoriert, sobald Live-Daten da sind.
 let liveSolar = null;
 let lastCarsPayload = null;
+let lastCarsAt = null, lastSolarAt = null, lastPushAt = null, lastError = null;
 const SOLAR_MAX_MS = 20 * 60 * 1000;
 function mergedPayload(base) {
   const fresh = liveSolar && Date.now() - liveSolar.at < SOLAR_MAX_MS;
@@ -72,19 +73,23 @@ exports.handler = async (event) => {
   let payload;
   try { payload = JSON.parse(event.body || '{}'); }
   catch { return { statusCode: 400, body: 'bad json' }; }
-  if (payload.solar_only) {
+  if (payload.health) return { statusCode: 200, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ok: true, lastCarsAt, lastSolarAt, lastPushAt, lastError, hasCars: Boolean(lastCarsPayload) }) };
+  try {
+  if (payload.solar_only) { lastSolarAt = new Date().toISOString();
     liveSolar = { at: Date.now(), solar_kw: payload.solar_kw ?? null,
       solar_grid_kw: payload.solar_grid_kw ?? null, solar_stale: Boolean(payload.solar_stale) };
     if (!lastCarsPayload) return { statusCode: 200, body: JSON.stringify({ ok: true, solarCached: true }) };
     const display = toDisplay(mergedPayload(lastCarsPayload));
-    await pushToDataStore(display);
+    await pushToDataStore(display); lastPushAt = new Date().toISOString();
     return { statusCode: 200, headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ ok: true, updatedAt: display.updatedAt, solarLive: true }) };
   }
-  lastCarsPayload = sanitize(payload);
+  lastCarsPayload = sanitize(payload); lastCarsAt = new Date().toISOString();
   const display = toDisplay(mergedPayload(lastCarsPayload));
-  await pushToDataStore(display);
+  await pushToDataStore(display); lastPushAt = new Date().toISOString();
   return { statusCode: 200, headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ ok: true, updatedAt: display.updatedAt }) };
+  } catch (e) { lastError = String(e && e.message || e); console.error('Tesla push error', lastError);
+    return { statusCode: 500, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ok: false, error: lastError }) }; }
 };
 exports._sanitize = sanitize;

@@ -55,11 +55,22 @@ test('ChargeIcon String-Flag fuer APL when (Boolean-Compound rendert live nicht)
 
 test('Stats-Zeile kurz: Ø voll sichtbar, kein Abschneiden (Backlog 25.12.)', () => {
   const d = toDisplay({cars:[
-    {model:'X',battery_level:80,km_today:0,km_week:0,km_month:0,consumption_kwh_100km:21.4,odometer:38450},
-    {model:'Y',battery_level:55,km_today:42,km_week:234,km_month:266,consumption_kwh_100km:16.8,odometer:52120}]});
+    {model:'X',battery_level:80,km_today:0,km_week:0,km_month:0,consumption_kwh_100km:21.4,odometer:12345},
+    {model:'Y',battery_level:55,km_today:42,km_week:234,km_month:266,consumption_kwh_100km:16.8,odometer:54321}]});
   assert.equal(d.car2Stats,'Heute 42 · Woche 234 · Monat 266 km · Ø16.8');
   assert.ok(d.car2Stats.length<=44); assert.match(d.car2Stats,/Ø16\.8$/);
-  assert.equal(d.car2TotalKmText,"Σ 52'120 km");
+  assert.equal(d.car2TotalKmText,"Σ 54'321 km");
   const doc=require('fs').readFileSync(__dirname+'/../widget/widget-document.json','utf8');
   assert.equal((doc.match(/"fontSize": "10dp"/g)||[]).length>=2,true);
+});
+
+test('Plug-Symbol plugged idle: String-Flag, v3 Cache-Bust, Bolt-Groesse', () => {
+  const d = toDisplay({cars:[{model:'X',battery_level:80,plugged_in:false},{model:'Y',battery_level:80,plugged_in:true,charging_state:'Complete'}]});
+  assert.equal(d.car2ChargeIcon,'plug'); assert.equal(d.car2StateText,'Angesteckt'); assert.equal(d.car1ChargeIcon,'');
+  const doc=require('fs').readFileSync(__dirname+'/../widget/widget-document.json','utf8');
+  assert.equal((doc.match(/plug-green&v=3/g)||[]).length,2);
+  assert.match(doc,/car2ChargeIcon == 'plug'/);
+  const parsed=JSON.parse(doc); const plugs=[];
+  (function walk(x){ if(Array.isArray(x)) x.forEach(walk); else if(x&&typeof x==='object'){ if(x.type==='Image'&&String(x.source).includes('plug-green')) plugs.push(x); Object.values(x).forEach(walk);} })(parsed);
+  assert.equal(plugs.length,2); plugs.forEach(p=>{assert.equal(p.width,'22dp');assert.equal(p.height,'26dp');assert.equal(p.opacity,1);});
 });
