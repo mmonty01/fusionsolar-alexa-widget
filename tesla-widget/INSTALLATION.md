@@ -1,3 +1,25 @@
+## Plug-Fix v6 26.12. 11:33 – graue Boxen im Simulator
+Simulator v5: graue Box um Plug (Model Y 86 % «Angesteckt») und
+leere graue Box bei Model X 28 % «Nicht angesteckt». Zwei Ursachen:
+(1) `assets/transparent.png` / Lambda-`transparent` war KORRUPT
+(68 Byte, Broken Data Stream) -> Simulator zeigt Grau-Platzhalter
+fuer fehlgeschlagenes Bild; das transparente Overlay liegt ueber
+Plug/leerem Slot. (2) Symbol-Images hatten Diagnose-Pillen-
+Hintergrund #063B2A/#3A2E00 + borderRadius (v3).
+Fix v6: valides transparent PNG 480x480 RGBA Alpha 0 (gleiches
+Format wie Bolt/Plug), Cache-Bust transparent&v=2 (altes kaputtes
+Bild sonst bis 24h gecacht), Symbol-Images OHNE backgroundColor/
+borderRadius, Stempel v6, IDs SymbolV6, Cache bolt v6/plug v8.
+v5-Logik unveraendert (immer gemountet, kein when, Balken-Puls).
+Tests 13/13 inkl. PNG-Dekodierung (CRC+Inflate) aller Icons +
+kein Hintergrund an Symbolen. Vorschau preview-tesla-plug-fix-v6.png
+(3 Simulator-Zustaende, keine Boxen).
+Install 3 Schritte, kein NAS: 1) Lambda-Zip Deploy (transparent
+PNG neu – PFLICHT, sonst bleibt Grau). 2) Dokument ersetzen ->
+Build. 3) Datasource ersetzen (unveraendert) -> Simulator: kein
+Grau bei Model X, Plug ohne Box bei Model Y, Send Show 15 UND 10.
+Foto: v6 + keine grauen Boxen.
+
 ## Plug-Fix v5 26.12. 11:25 – Icons stale nach Zustandswechsel
 Live Echo 15 v4: Model X 58 % «Lädt gerade» ohne Blitz/Blinken,
 Model Y 80 % «Nicht angesteckt» mit grünem Plug. Texte aktuell,
