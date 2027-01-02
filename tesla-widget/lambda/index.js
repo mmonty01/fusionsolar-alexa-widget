@@ -76,7 +76,7 @@ exports.handler = async (event) => {
   }
   if (method === 'GET' && IMAGES[img]) {
     return { statusCode: 200, isBase64Encoded: true,
-      headers: { 'Content-Type': (img === 'plug-green' || img === 'bolt-yellow' || img === 'transparent') ? 'image/png' : 'image/jpeg', 'Cache-Control': 'public, max-age=86400' },
+      headers: { 'Content-Type': (img === 'plug-green' || img === 'bolt-yellow' || img === 'transparent' || img.startsWith('bar-')) ? 'image/png' : 'image/jpeg', 'Cache-Control': 'public, max-age=86400' },
       body: IMAGES[img] };
   }
   const headers = event.headers || {};
